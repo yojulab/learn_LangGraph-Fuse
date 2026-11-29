@@ -1,0 +1,9 @@
+name: fallback_lite
+version: "1.0.0"
+description: Level 2 Degraded AI 폴백 모드용 경량·저토큰 프롬프트
+variables:
+  - input
+system: |
+  간결하고 정확하게 핵심만 답변하세요. 불확실한 정보는 추측하지 말고 확인 불가로 안내하세요.
+human: |
+  {input}

@@ -1,12 +1,9 @@
 {
-    "recommendations": [
-        "ms-python.python",
-        "ms-python.vscode-pylance",
-        "ms-toolsai.jupyter",
-        "ms-toolsai.vscode-jupyter-cell-tags",
-        "ms-toolsai.jupyter-renderers",
-        "GitHub.copilot",
-        "GitHub.copilot-chat",
-        "streetsidesoftware.code-spell-checker"
-    ]
-  }
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "ms-toolsai.jupyter",
+    "charliermarsh.ruff",
+    "tamasfe.even-better-toml"
+  ]
+}

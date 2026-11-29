@@ -1,0 +1,6 @@
+flowchart LR
+    U["User Query & History"] --> S["Select (Few-Shot & Skills)"]
+    U --> C["Compress (trim_messages / Token Budget)"]
+    S --> P["PromptSpec (YAML / LangFuse)"]
+    C --> P
+    P --> LLM["Structured CoT Output (reasoning + answer)"]
