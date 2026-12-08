@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from urllib.parse import urlparse
 
 try:
     from dotenv import load_dotenv
@@ -66,6 +67,10 @@ AI_FALLBACK_OFFLINE = os.getenv("AI_FALLBACK_OFFLINE", "true").lower() in ("true
 # ============================================================
 LANGFUSE_HOST = os.getenv("LANGFUSE_HOST", "http://localhost:3000")
 LANGFUSE_PORT = int(os.getenv("LANGFUSE_PORT", "3000"))
+LANGFUSE_SERVICE_HOST = urlparse(LANGFUSE_HOST).hostname or "localhost"
+CLICKHOUSE_HOST = os.getenv("CLICKHOUSE_HOST", "localhost")
+REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
+MINIO_HOST = os.getenv("MINIO_HOST", "localhost")
 LANGFUSE_AI_GATEWAY_URL = os.getenv(
     "LANGFUSE_AI_GATEWAY_URL",
     f"{LANGFUSE_HOST.rstrip('/')}/api/public/openai/v1",

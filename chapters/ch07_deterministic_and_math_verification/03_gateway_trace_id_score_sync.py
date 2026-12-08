@@ -20,6 +20,49 @@ import visualizer  # noqa: E402
 _math_mod = importlib.import_module("chapters.ch07_deterministic_and_math_verification.02_programmatic_math_verifier")
 
 
+def _is_langfuse_live() -> bool:
+    try:
+        resp = requests.get(f"{config.LANGFUSE_HOST.rstrip('/')}/api/public/health", timeout=1.5)
+        return resp.ok
+    except Exception:
+        return False
+
+
+def ensure_trace_in_langfuse(trace_id: str, session_id: str, user_input: str) -> bool:
+    """Register a trace via Langfuse ingestion API when live server is reachable."""
+    if not _is_langfuse_live():
+        return False
+    try:
+        import datetime as dt
+
+        now = dt.datetime.now(dt.timezone.utc).isoformat()
+        batch_payload = {
+            "batch": [
+                {
+                    "id": f"evt-{trace_id}",
+                    "timestamp": now,
+                    "type": "trace-create",
+                    "body": {
+                        "id": trace_id,
+                        "name": "paylaw-gateway-score-sync",
+                        "sessionId": session_id,
+                        "input": user_input,
+                        "tags": ["paylaw-guard", "ch07"],
+                    },
+                }
+            ]
+        }
+        resp = requests.post(
+            f"{config.LANGFUSE_HOST.rstrip('/')}/api/public/ingestion",
+            auth=(config.LANGFUSE_PUBLIC_KEY, config.LANGFUSE_SECRET_KEY),
+            json=batch_payload,
+            timeout=3,
+        )
+        return resp.ok
+    except Exception:
+        return False
+
+
 def post_score_to_langfuse(
     trace_id: str,
     name: str,
@@ -37,7 +80,7 @@ def post_score_to_langfuse(
     if observation_id:
         payload["observationId"] = observation_id
 
-    if config.AI_PROVIDER != "offline":
+    if _is_langfuse_live():
         try:
             resp = requests.post(
                 f"{config.LANGFUSE_HOST.rstrip('/')}/api/public/scores",
@@ -54,9 +97,10 @@ def post_score_to_langfuse(
 
 def run_gateway_score_feedback_flow() -> list[dict[str, Any]]:
     llm = ai_provider.get_ai_provider()
-    _ = llm.ask("시급 20,000원 연장 18시간 야간 4시간(60%) 수당 해설")
+    query = "시급 20,000원 연장 18시간 야간 4시간(60%) 수당 해설"
+    _ = llm.ask(query)
     trace_id = llm.last_response_headers.get("langfuse-trace-id", "lf-trace-demo-0703")
-    obs_id = llm.last_response_headers.get("langfuse-observation-id", "lf-obs-demo-0703")
+    ensure_trace_in_langfuse(trace_id=trace_id, session_id="sess-ch07-score", user_input=query)
 
     # 1. 자동 산식 검산 실패(580,000원 오답 가정) -> score=0 즉시 전송
     math_check = _math_mod.verify_payroll_math(
@@ -66,7 +110,6 @@ def run_gateway_score_feedback_flow() -> list[dict[str, Any]]:
     )
     auto_score = post_score_to_langfuse(
         trace_id=trace_id,
-        observation_id=obs_id,
         name="exact_krw_math_accuracy",
         value=math_check["score"],
         comment=f"Diff={math_check['diff_krw']} KRW (truth={math_check['truth_krw']})",

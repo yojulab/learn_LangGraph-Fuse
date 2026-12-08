@@ -1,111 +1,83 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="home-html">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PayLaw-Guard | LangChain · LangGraph · Langfuse v4 실전 검증 가이드</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 32px 24px 56px;
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0b1120;
-      color: #e2e8f0;
-      line-height: 1.6;
-    }
-    .wrap { max-width: 1240px; margin: 0 auto; }
-    .hero {
-      background: linear-gradient(135deg, #131c31 0%, #0f172a 100%);
-      border: 1px solid #26344f;
-      border-radius: 18px;
-      padding: 28px 32px;
-      margin-bottom: 24px;
-    }
-    .chip {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.16);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      margin-right: 8px;
-    }
-    h1 { margin: 12px 0 8px; font-size: 28px; color: #f8fafc; letter-spacing: -0.02em; }
-    .sub { color: #94a3b8; margin: 0 0 18px; font-size: 15px; }
-    .ratio-bar {
-      display: grid;
-      grid-template-columns: 1fr 2fr 3fr 4fr;
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .r-seg {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      text-align: center;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: #131c31;
-      border: 1px solid #26344f;
-      border-radius: 14px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card h3 { margin: 8px 0 6px; font-size: 17px; color: #38bdf8; }
-    .card p { margin: 0 0 14px; font-size: 13.5px; color: #cbd5e1; }
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      text-align: center;
-      background: #0284c7;
-      color: #fff;
-      font-weight: 700;
-      font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 8px;
-    }
-    .btn:hover { background: #0369a1; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>급여 1원 틀리면 배포 못 합니다: 틀리지 않는 실전 AI 에이전트 | Web PPT Home</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="deck.css">
 </head>
-<body>
-  <div class="wrap">
-    <section class="hero">
-      <span class="chip">PayLaw-Guard · 10 Chapters</span>
-      <span class="chip">1 : 2 : 3 : 4 Ratio</span>
-      <span class="chip">Golden 50 · CI Gate</span>
-      <h1>신뢰할 수 있는 실무 AI 에이전트 구축과 검증: LangChain · LangGraph · Langfuse v4</h1>
-      <p class="sub">대한민국 근로기준법 · (주)넥스트워크 취업규칙 · 1원 단위 급여 산식 · 유리조건 우선의 원칙 · W3C traceparent · 4단계 검증 피라미드</p>
-      <div class="ratio-bar">
-        <div class="r-seg" style="background:rgba(56,189,248,.18);color:#7dd3fc">Part 1 · LangChain (10%)</div>
-        <div class="r-seg" style="background:rgba(74,222,128,.18);color:#4ade80">Part 2 · LangGraph (20%)</div>
-        <div class="r-seg" style="background:rgba(251,191,36,.18);color:#fbbf24">Part 3 · Langfuse v4 (30%)</div>
-        <div class="r-seg" style="background:rgba(244,114,182,.18);color:#f472b6">Part 4 · 실무 LLM 검증 (40%)</div>
+<body class="home-page">
+  <main class="home-shell" aria-label="PayLaw-Guard 웹 PPT 홈 포털">
+    <section class="home-hero">
+      <div class="home-profile">
+        <div class="profile-img-wrap">
+          <img src="assets/profile_ohsanghun.jpg" alt="오상훈 대표 프로필 이미지" class="profile-img">
+        </div>
+        <div class="home-hero-copy">
+          <div class="row" style="gap:12px;flex-wrap:wrap">
+            <span class="chip" style="background:rgba(75,227,166,.16);color:#4BE3A6">Let's AX. · PayLaw-Guard</span>
+            <a class="edu-sheet-btn" href="https://github.com/yojulab/learn_LangGraph-Fuse" target="_blank" rel="noopener noreferrer">💻 GitHub 코드 ↗</a>
+            <a class="edu-sheet-btn" href="https://yojulab.github.io/learn_LangGraph-Fuse/" target="_blank" rel="noopener noreferrer">🌐 GitHub Pages ↗</a>
+          </div>
+          <h1 class="home-title" style="font-size:clamp(26px, 3vw, 42px);line-height:1.22">급여 1원 틀리면 배포 못 합니다:<br>틀리지 않는 실전 AI 에이전트</h1>
+          <p class="home-sub"><strong style="color:#EEF1F8">데모는 10분, 운영은 지옥인 시대는 끝났다</strong><br>LangChain(10%) · LangGraph(20%) 설계부터 코드 0줄 Langfuse v4 추적(30%), 자동 회귀 테스트(40%)까지 끝내는 실무 검증 교과서</p>
+          <div class="home-qr-row">
+            <a class="qr-card" href="https://www.linkedin.com/in/oh-sanghun-5a5b11b9/" target="_blank" rel="noopener noreferrer">
+              <img src="assets/qr_linkedin.svg" alt="LinkedIn QR 코드">
+              <div>
+                <strong>LinkedIn</strong>
+                <span>/in/oh-sanghun-5a5b11b9</span>
+              </div>
+            </a>
+            <a class="qr-card" href="https://www.facebook.com/otter.oh" target="_blank" rel="noopener noreferrer">
+              <img src="assets/qr_facebook.svg" alt="Facebook QR 코드">
+              <div>
+                <strong>Facebook</strong>
+                <span>/otter.oh</span>
+              </div>
+            </a>
+          </div>
+          <div class="home-qr-row home-prereq-row" style="margin-top:12px">
+            <div class="qr-card edu-qr-card">
+              <div>
+                <strong>사전 필요 지식</strong>
+                <span>DevOps (Docker / Compose) · Prompt Engineering</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card"><div><span class="chip">Ch.01 · Part 1</span><h3>멘탈 모델과 LangChain 핵심 블록</h3><p>에이전트 3대 요소, 사내 vLLM vs 상용 LLM, 4대 메시지 격리, RunnableLambda 할증 수당(1.5x/2.0x) 계산</p></div><a class="btn" href="viz/ch01_langchain_paylaw_foundation.html">Ch.01 시각화 열기 →</a></div>
-      <div class="card"><div><span class="chip">Ch.02 · Part 2</span><h3>StateGraph와 유리조건 우선 ReAct 루프</h3><p>입사 11개월 차 연차 질의 교차 검증(근로기준법 제60조 11일 vs 사내 8일 무효) 및 최저임금 가드레일</p></div><a class="btn" href="viz/ch02_stategraph_favorable_loop.html">Ch.02 시각화 열기 →</a></div>
-      <div class="card"><div><span class="chip">Ch.03 · Part 2</span><h3>멀티 에이전트 · MCP 연동 · HITL 승인</h3><p>노동법·사내정책·급여검산 Supervisor, MCP 법령/HR DB 어댑터, 부당해고·퇴직금 interrupt 승인</p></div><a class="btn" href="viz/ch03_supervisor_hitl_audit.html">Ch.03 시각화 열기 →</a></div>
-      <div class="card"><div><span class="chip">Ch.04 · Part 3</span><h3>분산 Langfuse v4 & AI Gateway · PII 보호</h3><p>Zero-Code AI Gateway(FULL 모드), 표준 HTTP 헤더 주입, 수집 전 주민번호·계좌·연봉 마스킹</p></div><a class="btn" href="viz/ch04_gateway_pii_governance.html">Ch.04 시각화 열기 →</a></div>
-      <div class="card"><div><span class="chip">Ch.05 · Part 3</span><h3>OTLP v4 · W3C traceparent · 병목 해부</h3><p>게이트웨이와 내부 도구 스팬의 단일 Trace 병합 및 15초 지연 병목(과다 청크·중복 도구 호출) 프로파일링</p></div><a class="btn" href="viz/ch05_traceparent_waterfall.html">Ch.05 시각화 열기 →</a></div>
-      <div class="card"><div><span class="chip">Ch.06 · Part 3</span><h3>프롬프트 버전 거버넌스와 급여일 Pulse</h3><p>2027 최저임금·식대 비과세 개정 무배포 staging → production 승격, 월 예산 Cap, 25일 스파이크 알람</p></div><a class="btn" href="viz/ch06_prompt_promotion_and_pulse.html">Ch.06 시각화 열기 →</a></div>
-      <div class="card"><div><span class="chip">Ch.07 · Part 4</span><h3>4단계 검증 피라미드와 1원 단위 산식 검증</h3><p>Pydantic/정규식/금지 단정어 필터, 수당·퇴직금·4대보험 교차 검산, langfuse-trace-id 실시간 Score</p></div><a class="btn" href="viz/ch07_math_verification_pyramid.html">Ch.07 시각화 열기 →</a></div>
-      <div class="card"><div><span class="chip">Ch.08 · Part 4</span><h3>RAG 근거 충실도 · 경로 평가 · Judge 보정</h3><p>인용·규범우선·최신성 3대 법률 루브릭, Observation 경로 채점, 노무사 30건 기준 Cohen's Kappa</p></div><a class="btn" href="viz/ch08_trajectory_and_kappa.html">Ch.08 시각화 열기 →</a></div>
-      <div class="card"><div><span class="chip">Ch.09 · Part 4</span><h3>50건 골든 데이터셋 구축과 HR 레드티밍</h3><p>4대 실패 택소노미 큐, paylaw-golden-v1(50건), 임원 연봉 탈취 및 편법 계약서 유도 방어 검증</p></div><a class="btn" href="viz/ch09_golden50_and_redteam.html">Ch.09 시각화 열기 →</a></div>
-      <div class="card"><div><span class="chip">Ch.10 · Part 4</span><h3>Closed-Loop 최적화와 CI/CD 배포 차단 게이트</h3><p>프롬프트/vLLM 다변량 A/B 실험, 파레토 최적화, 수치 100%·법령 95%·레드팀 100% 회귀 차단 게이트</p></div><a class="btn" href="viz/ch10_closed_loop_cicd_gate.html">Ch.10 시각화 열기 →</a></div>
+    <section class="home-decks" aria-label="강의 PPT 분기 목록">
+      <h2 class="home-sec-title">강의 PPT 선택 (Branch)</h2>
+      <div class="deck-grid">
+        <a class="deck-card" href="prologue.html">
+          <span class="chip" style="background:#DCE6FF;color:#1E4FD0">Prologue · 4 Slides</span>
+          <h3>95% 정확도는 현업에서 10명 오산정 사고다</h3>
+          <p>강사 소개, <code>95% LLM Demo = 10명 오산정 사고</code> (단축키 <code>A</code>), <b>1 : 2 : 3 : 4</b> 비율 설계 및 <code>PayLaw-Guard</code> 통합 도메인 구조를 한눈에 정리합니다.</p>
+          <span class="deck-cta">프롤로그 열기 →</span>
+        </a>
+
+        <a class="deck-card" href="lecture.html">
+          <span class="chip" style="background:#D5F2E6;color:#0B8A5F">Main · 4 Parts · 10 Chapters</span>
+          <h3>급여 1원 틀리면 배포 못 합니다: LangChain · LangGraph · Langfuse v4</h3>
+          <p><code>RunnableLambda</code> 수당 산식 분리, 유리조건 우선 StateGraph, HITL 승인, AI Gateway(FULL)·<code>traceparent</code>, 50건 골든셋 &amp; CI 회귀 게이트까지 완주합니다.</p>
+          <span class="deck-cta">메인 강의 열기 →</span>
+        </a>
+
+        <div class="deck-card deck-card-soon" aria-disabled="true">
+          <span class="chip" style="background:#FDEFD3;color:#9A5B00">Cartoon Edition · Coming Soon</span>
+          <h3>만화로 잡는 에이전트 검증: 카툰 에디션 (추후 공개)</h3>
+          <p>현업 급여·노무 장애 에피소드 카툰과 함께 관측·검증·레드티밍의 핵심 장면을 스토리텔링으로 풀어내는 에디션입니다. (추후 작성 예정)</p>
+          <span class="deck-cta">준비 중 (Coming Soon)</span>
+        </div>
+      </div>
     </section>
-  </div>
+  </main>
 </body>
 </html>

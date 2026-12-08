@@ -25,10 +25,10 @@ def _tcp_check(host: str, port: int, timeout: float = 0.5) -> bool:
 def inspect_langfuse_v4_stack() -> list[dict[str, str]]:
     services = [
         ("External PostgreSQL", config.POSTGRES_HOST, config.POSTGRES_PORT, "트랜잭션 메타 · Prompt Management · Checkpointer"),
-        ("ClickHouse OLAP", "localhost", 8123, "v4 Observations · Scores 고속 컬럼형 분석"),
-        ("Redis Queue", "localhost", 6379, "Ingestion 비동기 배치 큐 & 캐시"),
-        ("MinIO Object Store", "localhost", 9090, "대용량 멀티모달/이벤트 페이로드 저장"),
-        ("Langfuse v4 Web + AI Gateway", "localhost", config.LANGFUSE_PORT, f"UI & Zero-Code Gateway ({config.LANGFUSE_GATEWAY_MODE})"),
+        ("ClickHouse OLAP", config.CLICKHOUSE_HOST, 8123, "v4 Observations · Scores 고속 컬럼형 분석 (분산 프로필)"),
+        ("Redis Queue", config.REDIS_HOST, 6379, "Ingestion 비동기 배치 큐 & 캐시 (분산 프로필)"),
+        ("MinIO Object Store", config.MINIO_HOST, 9000 if config.MINIO_HOST != "localhost" else 9090, "대용량 멀티모달/이벤트 페이로드 저장 (분산 프로필)"),
+        ("Langfuse Web + AI Gateway", config.LANGFUSE_SERVICE_HOST, config.LANGFUSE_PORT, f"UI & Zero-Code Gateway ({config.LANGFUSE_GATEWAY_MODE})"),
     ]
     report = []
     for name, host, port, role in services:

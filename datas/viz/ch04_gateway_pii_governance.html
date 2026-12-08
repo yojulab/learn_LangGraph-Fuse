@@ -100,12 +100,12 @@
   <div class="kpi-grid">
     <div class="kpi"><div class="k-label">Gateway 수집 모드</div><div class="k-val">FULL</div><div class="k-sub">Ingestion v4</div></div>
     <div class="kpi"><div class="k-label">HTTP 헤더 크기</div><div class="k-val">307 B</div><div class="k-sub">&lt; 8 KiB 제한 안전 통과</div></div>
-    <div class="kpi"><div class="k-label">반환 Trace ID</div><div class="k-val">lf-trace-cb6318c52</div><div class="k-sub">Ch.07 Score API 직결</div></div>
+    <div class="kpi"><div class="k-label">반환 Trace ID</div><div class="k-val">lf-trace-6bc2e06c9</div><div class="k-sub">Ch.07 Score API 직결</div></div>
     <div class="kpi"><div class="k-label">PII 평문 유출</div><div class="k-val">0 건</div><div class="k-sub">RRN · 계좌 · 전화 · 연봉</div></div>
   </div>
   <div class="card">
     <h3>Langfuse v4 분산 컨테이너 구성 및 역할</h3>
-    <table><thead><tr><th>컴포넌트</th><th>엔드포인트</th><th>상태</th><th>역할</th></tr></thead><tbody><tr><td><b>External PostgreSQL</b></td><td><code>localhost:5432</code></td><td>UP (CONNECTED)</td><td>트랜잭션 메타 · Prompt Management · Checkpointer</td></tr><tr><td><b>ClickHouse OLAP</b></td><td><code>localhost:8123</code></td><td>STANDBY (OFFLINE_READY)</td><td>v4 Observations · Scores 고속 컬럼형 분석</td></tr><tr><td><b>Redis Queue</b></td><td><code>localhost:6379</code></td><td>STANDBY (OFFLINE_READY)</td><td>Ingestion 비동기 배치 큐 &amp; 캐시</td></tr><tr><td><b>MinIO Object Store</b></td><td><code>localhost:9090</code></td><td>STANDBY (OFFLINE_READY)</td><td>대용량 멀티모달/이벤트 페이로드 저장</td></tr><tr><td><b>Langfuse v4 Web + AI Gateway</b></td><td><code>localhost:3000</code></td><td>UP (CONNECTED)</td><td>UI &amp; Zero-Code Gateway (FULL)</td></tr></tbody></table>
+    <table><thead><tr><th>컴포넌트</th><th>엔드포인트</th><th>상태</th><th>역할</th></tr></thead><tbody><tr><td><b>External PostgreSQL</b></td><td><code>localhost:5432</code></td><td>UP (CONNECTED)</td><td>트랜잭션 메타 · Prompt Management · Checkpointer</td></tr><tr><td><b>ClickHouse OLAP</b></td><td><code>clickhouse:8123</code></td><td>STANDBY (OFFLINE_READY)</td><td>v4 Observations · Scores 고속 컬럼형 분석 (분산 프로필)</td></tr><tr><td><b>Redis Queue</b></td><td><code>redis:6379</code></td><td>STANDBY (OFFLINE_READY)</td><td>Ingestion 비동기 배치 큐 &amp; 캐시 (분산 프로필)</td></tr><tr><td><b>MinIO Object Store</b></td><td><code>minio:9000</code></td><td>STANDBY (OFFLINE_READY)</td><td>대용량 멀티모달/이벤트 페이로드 저장 (분산 프로필)</td></tr><tr><td><b>Langfuse Web + AI Gateway</b></td><td><code>localhost:3000</code></td><td>UP (CONNECTED)</td><td>UI &amp; Zero-Code Gateway (FULL)</td></tr></tbody></table>
   </div>
   <div class="card">
     <h3>수집 전 HR·급여 민감정보(PII) 마스킹 검증</h3>
@@ -125,7 +125,17 @@
   </div>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+    const renderWhenVisible = () => {
+      if (document.documentElement.clientWidth > 0 && document.documentElement.clientHeight > 0) {
+        mermaid.run({ querySelector: '.mermaid' }).catch(() => {});
+        return true;
+      }
+      return false;
+    };
+    if (!renderWhenVisible()) {
+      new ResizeObserver((_, obs) => { if (renderWhenVisible()) obs.disconnect(); }).observe(document.documentElement);
+    }
   </script>
 
   </div>

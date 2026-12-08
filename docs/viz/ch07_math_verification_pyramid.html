@@ -95,7 +95,7 @@
   
   <div class="callout">
     <b>💡 왜 95% 정확도가 급여 AI에서는 실패인가?</b> 단 10원의 오차도 임금체불 리스크를 낳습니다.
-    Tier 1 결정론적 산식 검증기는 LLM 호출 비용 <b>$0</b>으로 오차를 즉시 포착하고, 게이트웨이 <code>langfuse-trace-id</code>(lf-trace-681d8323b66a4b8c)에 <code>score=0.0</code>을 실시간 기록합니다.
+    Tier 1 결정론적 산식 검증기는 LLM 호출 비용 <b>$0</b>으로 오차를 즉시 포착하고, 게이트웨이 <code>langfuse-trace-id</code>(lf-trace-8aa0d5f37d4c4936)에 <code>score=0.0</code>을 실시간 기록합니다.
   </div>
   <div class="card">
     <h3>1원 단위 파이썬 산식 교차 검산 결과 (Tolerance = 0 KRW)</h3>
@@ -117,7 +117,17 @@
   </div>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+    const renderWhenVisible = () => {
+      if (document.documentElement.clientWidth > 0 && document.documentElement.clientHeight > 0) {
+        mermaid.run({ querySelector: '.mermaid' }).catch(() => {});
+        return true;
+      }
+      return false;
+    };
+    if (!renderWhenVisible()) {
+      new ResizeObserver((_, obs) => { if (renderWhenVisible()) obs.disconnect(); }).observe(document.documentElement);
+    }
   </script>
 
   </div>

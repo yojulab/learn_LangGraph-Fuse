@@ -81,8 +81,10 @@ flowchart TB
 cp .env.local.example .env.local
 uv sync --all-extras
 
-# 2. (선택) Docker 프로파일 기동 (외부 PostgreSQL + Langfuse v4 + AI Gateway)
-cd dockers && ./run.sh --profile core --profile langfuse-v4 up -d && cd ..
+# 2. (선택) Docker 프로파일 기동 (외부 PostgreSQL + Langfuse + App 컨테이너)
+cd dockers && ./run.sh --profile all up -d --build && cd ..
+# 분산 ClickHouse/Redis/MinIO 포함 v4 풀스택:
+# docker compose --env-file dockers/.env.docker -f dockers/docker-compose.yml -f dockers/docker-compose.langfuse-v4.yml --profile core --profile langfuse-v4 up -d
 
 # 3. 1장~10장 핵심 검증 및 회귀 테스트 즉시 실행 (오프라인 폴백 내장)
 uv run python chapters/ch01_mental_model_and_langchain_core/03_runnable_overtime_calculator.py
