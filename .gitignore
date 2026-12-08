@@ -1,4 +1,4 @@
-# Python
+# Python & Packaging
 __pycache__/
 *.py[cod]
 *$py.class
@@ -7,24 +7,20 @@ __pycache__/
 dist/
 build/
 
-# Virtual environments
+# Virtual Environments & Local Secrets
 .env
 .env.local
+dockers/.env
 .venv/
 venv/
-env/
 
-# Testing & Linters
+# Test & Lint Caches
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
 .coverage
-htmlcov/
 
-# Jupyter
-.ipynb_checkpoints/
-
-# Local SQLite / Logs / OS
+# Local DBs & OS
 *.db
 *.sqlite
 *.sqlite3

@@ -1,9 +1,0 @@
-flowchart TD
-    IN["User Request + Intent"] --> CHK{"intent == intent_unsupported?"}
-    CHK -- Yes --> L3["Level 3: Deterministic Rule Fallback"]
-    CHK -- No --> L1["Level 1: Primary LLM + Full Skills"]
-    L1 -- Success --> OUT["Return Response"]
-    L1 -- "API/Parse Error" --> L2["Level 2: Degraded AI + fallback_lite.yaml"]
-    L2 -- Success --> OUT
-    L2 -- "Timeout/Error" --> L3
-    L3 --> OUT

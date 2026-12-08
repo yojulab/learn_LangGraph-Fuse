@@ -4,7 +4,7 @@ WORKDIR /app
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PYTHONPATH=/app/src:/app
+    PYTHONPATH=/app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
@@ -12,13 +12,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     && rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml README.md ./
-COPY src ./src
+COPY pyproject.toml README.md config.py ai_provider.py visualizer.py paylaw_core.py ./
 COPY chapters ./chapters
 COPY datas ./datas
+COPY docs ./docs
+COPY tests ./tests
 
-RUN pip install --no-cache-dir -e ".[postgres]"
+RUN pip install --no-cache-dir -e ".[dev,postgres]"
 
-EXPOSE 8000 8501
+EXPOSE 8000
 
-CMD ["uvicorn", "chapters.ch11_eval_and_deployment.service.api_server:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "chapters/ch10_closed_loop_and_cicd_gate/03_cicd_regression_gate.py"]

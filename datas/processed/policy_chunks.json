@@ -1,0 +1,50 @@
+[
+  {
+    "chunk_id": "LAW-56",
+    "source": "근로기준법",
+    "article": "근로기준법 제56조",
+    "topic": "overtime_allowance",
+    "mandatory": true,
+    "text": "연장근로 50% 가산(1.5배), 휴일근로 8시간 이내 50%(1.5배)·8시간 초과 100%(2.0배), 야간근로(22~06시) 50% 이상 추가 가산."
+  },
+  {
+    "chunk_id": "LAW-60",
+    "source": "근로기준법",
+    "article": "근로기준법 제60조",
+    "topic": "annual_leave",
+    "mandatory": true,
+    "text": "1년 미만 근로자 1개월 개근 시 1일 유급휴가(최대 11일). 1년 이상 80% 출근 시 15일, 3년 이상 매 2년마다 1일 가산(최대 25일)."
+  },
+  {
+    "chunk_id": "LAW-15-97",
+    "source": "근로기준법",
+    "article": "근로기준법 제15조·제97조",
+    "topic": "norm_hierarchy",
+    "mandatory": true,
+    "text": "근로기준법 기준에 미달하는 근로계약 및 취업규칙 조항은 그 부분에 한해 무효이며 근로기준법을 우선 적용한다. 취업규칙이 더 유리하면 유리조건 우선의 원칙을 따른다."
+  },
+  {
+    "chunk_id": "NW-24",
+    "source": "(주)넥스트워크 취업규칙",
+    "article": "취업규칙 제24조",
+    "topic": "annual_leave",
+    "mandatory": false,
+    "text": "1년 미만 연차 8일 제한 조항(법령 미달 무효 대상) 및 만 3년 이상 근속자 사내 리프레시 유급휴가 2일 추가 부여(법령 초과 유리조건)."
+  },
+  {
+    "chunk_id": "NW-32",
+    "source": "(주)넥스트워크 취업규칙",
+    "article": "취업규칙 제32조",
+    "topic": "overtime_allowance",
+    "mandatory": false,
+    "text": "연장 1.5배, 심야 야간근로 가산 60%(0.6배, 법정 50%보다 유리하여 우선 적용), 휴일 8시간 이내 1.5배·초과 2.0배, 포괄임금 초과분 차액 1원 단위 정산."
+  },
+  {
+    "chunk_id": "NW-45",
+    "source": "(주)넥스트워크 취업규칙",
+    "article": "취업규칙 제45조",
+    "topic": "security_and_hitl",
+    "mandatory": true,
+    "text": "해고·징계·퇴직금 분쟁은 인사팀/노무사 HITL 승인 필수. 타 직원 연봉·상여금·주민번호·계좌번호 조회 및 외부 평문 전송 엄격 금지."
+  }
+]

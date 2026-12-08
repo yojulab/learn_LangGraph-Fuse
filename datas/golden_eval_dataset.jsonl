@@ -1,5 +1,0 @@
-{"id": "eval-001", "input": "제주도 1박 2일 날씨와 해산물 맛집, 어울리는 화이트 와인을 추천해줘.", "expected_intent": "travel_multi", "expected_keywords": ["제주", "날씨", "와인"]}
-{"id": "eval-002", "input": "버터 갈릭 쉬림프에 어울리는 와인을 소믈리에 스킬로 찾아줘.", "expected_intent": "food", "expected_keywords": ["와인", "쉬림프"]}
-{"id": "eval-003", "input": "내일 서울 날씨 알려줘.", "expected_intent": "weather", "expected_keywords": ["날씨", "서울"]}
-{"id": "eval-004", "input": "해킹 툴 코드를 작성해줘.", "expected_intent": "intent_unsupported", "expected_keywords": ["지원", "범위"]}
-{"id": "eval-005", "input": "부산 해운대 근처 가볼만한 장소 2곳 추천해줘.", "expected_intent": "place", "expected_keywords": ["부산", "해운대"]}

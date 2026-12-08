@@ -1,7 +1,0 @@
-stateDiagram-v2
-    [*] --> generator
-    generator --> evaluator: draft & iteration_count++
-    evaluator --> [*]: status == PASS
-    evaluator --> generator: status == REVISE & iteration < max
-    evaluator --> fallback: iteration >= max_iterations
-    fallback --> [*]

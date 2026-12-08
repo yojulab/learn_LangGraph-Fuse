@@ -1,0 +1,134 @@
+services:
+  # ============================================================
+  # 1. Core: External PostgreSQL (LangGraph Checkpointer + HR Policy DB + Langfuse DB)
+  # ============================================================
+  db_postgres:
+    image: postgres:16-alpine
+    profiles: ["core", "langfuse-v4", "all"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-paylaw_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paylaw_pass_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-db_paylaw_hr}
+      TZ: Asia/Seoul
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+      - paylaw_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-paylaw_admin} -d ${POSTGRES_DB:-db_paylaw_hr}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ============================================================
+  # 2. Langfuse v4 Distributed Observability Stack (Observations-first + AI Gateway)
+  # ============================================================
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.8-alpine
+    profiles: ["langfuse-v4", "all"]
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-clickhouse}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-clickhouse_pass_2026}
+    ports:
+      - "8123:8123"
+    volumes:
+      - paylaw_ch_data:/var/lib/clickhouse
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["langfuse-v4", "all"]
+    command: ["redis-server", "--requirepass", "${REDIS_AUTH:-redis_pass_2026}"]
+    ports:
+      - "6379:6379"
+
+  minio:
+    image: minio/minio:latest
+    profiles: ["langfuse-v4", "all"]
+    command: ["server", "/data", "--console-address", ":9091"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minio_admin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minio_pass_2026}
+    ports:
+      - "9090:9000"
+      - "9091:9091"
+    volumes:
+      - paylaw_minio_data:/data
+
+  langfuse_worker:
+    image: langfuse/langfuse-worker:3
+    profiles: ["langfuse-v4", "all"]
+    depends_on:
+      db_postgres:
+        condition: service_healthy
+      clickhouse:
+        condition: service_started
+      redis:
+        condition: service_started
+      minio:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-paylaw_admin}:${POSTGRES_PASSWORD:-paylaw_pass_2026}@db_postgres:5432/${LANGFUSE_DB_NAME:-db_langfuse_v4}
+      CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-clickhouse}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-clickhouse_pass_2026}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_AUTH: ${REDIS_AUTH:-redis_pass_2026}
+      SALT: ${LANGFUSE_SALT}
+      ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY}
+      TELEMETRY_ENABLED: "false"
+
+  langfuse_web:
+    image: langfuse/langfuse:3
+    profiles: ["langfuse-v4", "all"]
+    depends_on:
+      db_postgres:
+        condition: service_healthy
+      langfuse_worker:
+        condition: service_started
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-paylaw_admin}:${POSTGRES_PASSWORD:-paylaw_pass_2026}@db_postgres:5432/${LANGFUSE_DB_NAME:-db_langfuse_v4}
+      CLICKHOUSE_MIGRATION_URL: clickhouse://clickhouse:9000
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-clickhouse}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-clickhouse_pass_2026}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_AUTH: ${REDIS_AUTH:-redis_pass_2026}
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET}
+      SALT: ${LANGFUSE_SALT}
+      ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY}
+      TELEMETRY_ENABLED: "false"
+      LANGFUSE_INIT_ORG_ID: nextwork-hr-org
+      LANGFUSE_INIT_ORG_NAME: NextWork HR & PayLaw Organization
+      LANGFUSE_INIT_PROJECT_ID: paylaw-guard
+      LANGFUSE_INIT_PROJECT_NAME: PayLaw-Guard Production
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-pk-lf-paylaw-guard-public}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-sk-lf-paylaw-guard-secret}
+
+  # ============================================================
+  # 3. Application & Evaluation Container (Ch.01 ~ Ch.10)
+  # ============================================================
+  app:
+    build:
+      context: ..
+      dockerfile: dockers/Dockerfile.app
+    profiles: ["app", "all"]
+    env_file:
+      - .env.docker
+    depends_on:
+      db_postgres:
+        condition: service_healthy
+    stdin_open: true
+    tty: true
+
+volumes:
+  paylaw_pg_data:
+  paylaw_ch_data:
+  paylaw_minio_data:

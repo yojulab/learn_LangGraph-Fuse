@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch.07 4단계 검증 피라미드 &amp; 1원 단위 산식 교차 검증 · 실시간 Score 연동</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 24px 28px 36px;
+      background: #0b1120;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    h1 { color: #38bdf8; margin: 0 0 6px; font-size: 24px; letter-spacing: -0.02em; }
+    h2, h3 { color: #f8fafc; margin: 0 0 10px; }
+    .subtitle { color: #94a3b8; margin: 0 0 20px; font-size: 14.5px; }
+    .card {
+      background: #131c31;
+      border: 1px solid #26344f;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.7);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi {
+      background: #131c31;
+      border: 1px solid #26344f;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi .k-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .k-val { font-size: 20px; font-weight: 800; color: #f8fafc; margin-top: 4px; }
+    .kpi .k-sub { font-size: 12px; color: #7dd3fc; margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge-ok { background: rgba(74, 222, 128, 0.14); color: #4ade80; border-color: rgba(74, 222, 128, 0.38); }
+    .badge-warn { background: rgba(251, 191, 36, 0.14); color: #fbbf24; border-color: rgba(251, 191, 36, 0.38); }
+    .badge-bad { background: rgba(248, 113, 113, 0.15); color: #f87171; border-color: rgba(248, 113, 113, 0.4); }
+    .callout {
+      background: rgba(16, 185, 129, 0.10);
+      border-left: 4px solid #10b981;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #d1fae5;
+    }
+    .callout b { color: #6ee7b7; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { border: 1px solid #26344f; padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: #7dd3fc; font-weight: 700; }
+    .ok { color: #4ade80; font-weight: 700; }
+    .warn { color: #fbbf24; font-weight: 700; }
+    .bad { color: #f87171; font-weight: 700; }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      color: #bae6fd;
+    }
+    pre {
+      background: #020617;
+      border: 1px solid #1e293b;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Ch.07 4단계 검증 피라미드 &amp; 1원 단위 산식 교차 검증 · 실시간 Score 연동</h1>
+    <p class="subtitle">Part 4 (실무 LLM 검증 40%) · 눈대중 테스트(Vibe Check)를 끝내는 코드 기반 검증</p>
+    
+  
+  <div class="callout">
+    <b>💡 왜 95% 정확도가 급여 AI에서는 실패인가?</b> 단 10원의 오차도 임금체불 리스크를 낳습니다.
+    Tier 1 결정론적 산식 검증기는 LLM 호출 비용 <b>$0</b>으로 오차를 즉시 포착하고, 게이트웨이 <code>langfuse-trace-id</code>(lf-trace-681d8323b66a4b8c)에 <code>score=0.0</code>을 실시간 기록합니다.
+  </div>
+  <div class="card">
+    <h3>1원 단위 파이썬 산식 교차 검산 결과 (Tolerance = 0 KRW)</h3>
+    <table>
+      <thead><tr><th>검산 케이스</th><th>파이썬 산식 정답</th><th>LLM 기재 금액</th><th>오차</th><th>자동 채점</th></tr></thead>
+      <tbody><tr><td>연장18h·야간4h 정밀 일치</td><td>588,000원</td><td>588,000원</td><td class='ok'>0원</td><td><code>score=1.0</code></td></tr><tr><td>LLM 암산 10원 오차 적발</td><td>588,000원</td><td>588,010원</td><td class='bad'>10원</td><td><code>score=0.0</code></td></tr><tr><td>퇴직금(730일) 정밀 일치</td><td>9,000,000원</td><td>9,000,000원</td><td class='ok'>0원</td><td><code>score=1.0</code></td></tr></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>아키텍처 / 상태 전이 다이어그램</h3>
+    <p style="color:#94a3b8;font-size:13.5px;margin-top:0">Part 4 (실무 LLM 검증 40%) · 눈대중 테스트(Vibe Check)를 끝내는 코드 기반 검증</p>
+    <div style="background:#020617;border:1px solid #1e293b;border-radius:10px;padding:16px;overflow-x:auto">
+      <pre class="mermaid" style="background:transparent;border:none;padding:0;margin:0">flowchart LR
+  GW[&quot;AI Gateway 응답 + langfuse-trace-id&quot;] --&gt; T1[&quot;Tier 1: 스키마 · 조문 정규식 · 단정어 필터&quot;]
+  T1 --&gt; MATH[&quot;1원 단위 산식 교차 검산 (diff == 0?)&quot;]
+  MATH -- &quot;불일치&quot; --&gt; S0[&quot;POST /api/public/scores (score=0.0 -&gt; Queue)&quot;]
+  MATH -- &quot;일치&quot; --&gt; S1[&quot;POST /api/public/scores (score=1.0 -&gt; Tier 2)&quot;]</pre>
+    </div>
+  </div>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+  </script>
+
+  </div>
+</body>
+</html>

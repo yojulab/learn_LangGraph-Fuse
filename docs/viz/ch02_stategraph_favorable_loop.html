@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ch.02 LangGraph 유리조건 우선 ReAct 루프 &amp; 경계값 가드레일</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 24px 28px 36px;
+      background: #0b1120;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    h1 { color: #38bdf8; margin: 0 0 6px; font-size: 24px; letter-spacing: -0.02em; }
+    h2, h3 { color: #f8fafc; margin: 0 0 10px; }
+    .subtitle { color: #94a3b8; margin: 0 0 20px; font-size: 14.5px; }
+    .card {
+      background: #131c31;
+      border: 1px solid #26344f;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px -18px rgba(0, 0, 0, 0.7);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi {
+      background: #131c31;
+      border: 1px solid #26344f;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi .k-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .k-val { font-size: 20px; font-weight: 800; color: #f8fafc; margin-top: 4px; }
+    .kpi .k-sub { font-size: 12px; color: #7dd3fc; margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .badge-ok { background: rgba(74, 222, 128, 0.14); color: #4ade80; border-color: rgba(74, 222, 128, 0.38); }
+    .badge-warn { background: rgba(251, 191, 36, 0.14); color: #fbbf24; border-color: rgba(251, 191, 36, 0.38); }
+    .badge-bad { background: rgba(248, 113, 113, 0.15); color: #f87171; border-color: rgba(248, 113, 113, 0.4); }
+    .callout {
+      background: rgba(16, 185, 129, 0.10);
+      border-left: 4px solid #10b981;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: #d1fae5;
+    }
+    .callout b { color: #6ee7b7; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { border: 1px solid #26344f; padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #0f172a; color: #7dd3fc; font-weight: 700; }
+    .ok { color: #4ade80; font-weight: 700; }
+    .warn { color: #fbbf24; font-weight: 700; }
+    .bad { color: #f87171; font-weight: 700; }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      color: #bae6fd;
+    }
+    pre {
+      background: #020617;
+      border: 1px solid #1e293b;
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Ch.02 LangGraph 유리조건 우선 ReAct 루프 &amp; 경계값 가드레일</h1>
+    <p class="subtitle">Part 2 (LangGraph) · 강행법규 우선 및 유리조건 우선의 원칙 자동 판정</p>
+    
+  
+  <div class="callout">
+    <b>💡 핵심 법리 구현 (근로기준법 제15조 · 제97조):</b> 단일 사내 규정 RAG만 조회하면 11개월 차 직원에게 위법한 '8일'을 안내합니다.
+    LangGraph 상태 머신으로 <b>근로기준법과 취업규칙을 모두 조회한 뒤 유리조건 우선 노드에서 교차 판정</b>하여 11일(강행법규 우선)과 18일(3년차 사내 리프레시 우선)을 모두 정확히 산출합니다.
+  </div>
+  <div class="card">
+    <h3>법령 vs (주)넥스트워크 취업규칙 충돌 해결 실증 결과</h3>
+    <table>
+      <thead><tr><th>근속기간</th><th>근로기준법 제60조</th><th>사내 취업규칙 제24조</th><th>최종 채택 일수</th><th>미사용 연차수당</th><th>적용 법리</th></tr></thead>
+      <tbody><tr><td>11개월</td><td>11일</td><td>8일</td><td class='ok'>11일</td><td><b>1,280,000원</b></td><td>강행법규 우선 적용 (근로기준법 제15조·제60조 &gt; 불리한 취업규칙 무효)</td></tr><tr><td>38개월</td><td>16일</td><td>18일</td><td class='ok'>18일</td><td><b>2,912,000원</b></td><td>유리조건 우선 적용 ((주)넥스트워크 취업규칙 리프레시 가산 &gt; 법정 기준)</td></tr></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>아키텍처 / 상태 전이 다이어그램</h3>
+    <p style="color:#94a3b8;font-size:13.5px;margin-top:0">Part 2 (LangGraph) · 강행법규 우선 및 유리조건 우선의 원칙 자동 판정</p>
+    <div style="background:#020617;border:1px solid #1e293b;border-radius:10px;padding:16px;overflow-x:auto">
+      <pre class="mermaid" style="background:transparent;border:none;padding:0;margin:0">flowchart LR
+  Q[&quot;직원 질의&quot;] --&gt; P{&quot;파라미터 완전성&quot;}
+  P -- &quot;누락&quot; --&gt; ASK[&quot;되묻기 노드&quot;]
+  P -- &quot;충족&quot; --&gt; L[&quot;근로기준법 제60조 조회&quot;]
+  L --&gt; C[&quot;취업규칙 제24조 조회&quot;]
+  C --&gt; R[&quot;유리조건 우선 판정: max(법정, 사내)&quot;]
+  R --&gt; G{&quot;가드레일 (최저임금 10,320원 · 주52h)&quot;}
+  G --&gt; OUT[&quot;검증 완료 리포트 (is_verified)&quot;]</pre>
+    </div>
+  </div>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+  </script>
+
+  </div>
+</body>
+</html>

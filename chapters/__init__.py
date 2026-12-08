@@ -1,1 +1,1 @@
-"""Course chapter packages (ch01 ~ ch11)."""
+"""PayLaw-Guard Chapter Modules (Ch.01 ~ Ch.10)."""

@@ -1,0 +1,54 @@
+[
+  {
+    "emp_id": "NW-1001",
+    "name": "김민준",
+    "grade": "선임연구원",
+    "months_worked": 11,
+    "attendance_rate": 1.0,
+    "hourly_wage": 20000,
+    "daily_ordinary_wage": 160000,
+    "overtime_hours": 18.0,
+    "night_hours": 4.0,
+    "holiday_hours": 0.0,
+    "used_leave_days": 3
+  },
+  {
+    "emp_id": "NW-1002",
+    "name": "이서연",
+    "grade": "책임연구원",
+    "months_worked": 38,
+    "attendance_rate": 0.96,
+    "hourly_wage": 28000,
+    "daily_ordinary_wage": 224000,
+    "overtime_hours": 10.0,
+    "night_hours": 6.0,
+    "holiday_hours": 10.0,
+    "used_leave_days": 5
+  },
+  {
+    "emp_id": "NW-1003",
+    "name": "박도현",
+    "grade": "인턴(수습2개월)",
+    "months_worked": 2,
+    "attendance_rate": 1.0,
+    "hourly_wage": 10500,
+    "daily_ordinary_wage": 84000,
+    "overtime_hours": 4.0,
+    "night_hours": 0.0,
+    "holiday_hours": 0.0,
+    "used_leave_days": 0
+  },
+  {
+    "emp_id": "NW-1004",
+    "name": "최유진",
+    "grade": "사원(단시간)",
+    "months_worked": 14,
+    "attendance_rate": 0.90,
+    "hourly_wage": 10320,
+    "daily_ordinary_wage": 61920,
+    "overtime_hours": 6.0,
+    "night_hours": 2.0,
+    "holiday_hours": 4.0,
+    "used_leave_days": 2
+  }
+]
