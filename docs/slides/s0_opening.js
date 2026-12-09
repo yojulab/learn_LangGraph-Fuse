@@ -5,7 +5,6 @@
   const REPO_URL = 'https://github.com/yojulab/learn_LangGraph-Fuse';
   const PAGES_URL = 'https://yojulab.github.io/learn_LangGraph-Fuse/';
 
-  // 1. 표지 (No Chrome)
   DECK.slide({
     id: 'cover',
     part: 'opening',
@@ -14,13 +13,13 @@
     dots: true,
     noChrome: true,
     title: '급여 1원 틀리면 배포 못 합니다: 틀리지 않는 실전 AI 에이전트',
-    notes: '메인 강의 웹 PPT 표지입니다. 좌우 방향키 또는 Space로 이동하며 O키로 전체 목차를 열 수 있습니다. 사전 필요 지식은 DevOps(Docker/Compose)와 Prompt Engineering 두 가지입니다.',
+    notes: '메인 강의 웹 PPT 표지입니다. 좌우 방향키 또는 Space로 이동하며 O키로 12개 챕터 전체 목차를 열 수 있습니다.',
     build(el, A) {
       const tag = h('div', 'row abs', el);
       tag.style.cssText = 'left:110px;top:92px;gap:12px;flex-wrap:wrap';
-      chip(tag, '4 Parts · 10 Chapters', { bg: 'rgba(75,227,166,.16)', fg: '#4BE3A6' });
-      chip(tag, '1 : 2 : 3 : 4 비율', { bg: 'rgba(47,107,255,.22)', fg: '#9DBBFF' });
-      chip(tag, 'Langfuse v4 · AI Gateway', { bg: 'rgba(124,92,255,.22)', fg: '#C7B8FF' });
+      chip(tag, '4 Parts · 12 Chapters', { bg: 'rgba(75,227,166,.16)', fg: '#4BE3A6' });
+      chip(tag, 'PayLaw-Guard Book', { bg: 'rgba(47,107,255,.22)', fg: '#9DBBFF' });
+      chip(tag, 'Langfuse v4 · AI Gateway · RAGAS', { bg: 'rgba(124,92,255,.22)', fg: '#C7B8FF' });
       const repoA = h('a', 'edu-sheet-btn', tag, '💻 GitHub 코드 ↗');
       repoA.href = REPO_URL; repoA.target = '_blank'; repoA.rel = 'noopener noreferrer';
       A(tag, 'fade', 0, { dur: 0.4 });
@@ -38,104 +37,103 @@
       const hero = h('div', 'abs', el);
       hero.style.cssText = 'left:110px;top:210px;width:1280px';
       h('div', 'h1', hero, '급여 1원 틀리면 배포 못 합니다:<br><span class="hl">틀리지 않는 실전 AI 에이전트</span>').style.cssText = 'font-size:62px;line-height:1.18';
-      h('div', 'b1', hero, '데모는 10분, 운영은 지옥인 시대는 끝났다 — <b>LangChain·LangGraph 설계</b>부터 <b>코드 0줄 추적</b>, <b>자동 회귀 테스트</b>까지 끝내는 실무 검증 교과서<br>노동법 · 취업규칙 · 1원 단위 급여 산식을 <b>Langfuse v4로 관측하고 숫자로 증명</b>합니다').style.cssText = 'margin-top:24px;color:#AEB8D3;font-size:26px';
+      h('div', 'b1', hero, '데모는 10분, 운영은 지옥인 시대는 끝났다 — <b>LangChain·LangGraph 기반 설계(Ch.01~03)</b>부터 <b>코드 0줄 AI Gateway 추적(Ch.04~06)</b>, <b>정밀 검증·레드팀(Ch.07~10)</b>, <b>병렬 최적화·CI/CD 회귀 게이트(Ch.11~12)</b>까지 완주합니다.').style.cssText = 'margin-top:24px;color:#AEB8D3;font-size:26px';
       A(hero, 'up', 0.12, { dur: 0.55 });
 
-      const w = win(el, { x: 110, y: 635, w: 1700, h: 280, dark: true, title: 'quickstart.sh — 오프라인 폴백 내장 · 키 없이 즉시 실행' });
-      w.body.innerHTML = `<div class="term"><span class="p">$</span>git clone ${REPO_URL}.git && cd learn_LangGraph-Fuse && cp .env.local.example .env.local
-<span class="p">$</span>cd dockers && ./run.sh --profile all up -d --build   <span class="o"># PostgreSQL + Langfuse + App 컨테이너</span>
-<span class="p">$</span>uv run python chapters/ch10_closed_loop_and_cicd_gate/03_cicd_regression_gate.py   <span class="o"># 4대 게이트 PASS</span>
-<span class="o"># 웹 PPT 단축키: → / Space(다음) · ←(이전) · O(전체 목차) · P(발표자 창) · F(전체 화면) · Home(${PAGES_URL})</span></div>`;
+      const w = win(el, { x: 110, y: 635, w: 1700, h: 280, dark: true, title: 'quickstart.sh — 오프라인 결정론적 모델 내장 · 즉시 검증 가능' });
+      w.body.innerHTML = `<div class="term"><span class="p">$</span>git clone ${REPO_URL}.git && cd learn_LangGraph-Fuse && cp .env.example .env && uv sync --extra dev
+<span class="p">$</span>docker compose -f infra/docker-compose.yml --profile local up -d --build   <span class="o"># langfuse_db/hr_app_db 분리 + AI Gateway</span>
+<span class="p">$</span>uv run pytest -v && uv run python chapters/ch12_reliability_cicd/quality_gate.py   <span class="o"># Golden 50 + RedTeam 30 DoD PASS</span>
+<span class="o"># 웹 PPT 단축키: → / Space(다음) · ←(이전) · A(실습 모범답안) · O(전체 목차) · P(발표자 창) · Home(${PAGES_URL})</span></div>`;
       A(w.el, 'up', 0.28, { dur: 0.5 });
 
       abbr(el, [
-        ['AX', 'AI Transformation'],
-        ['CI', 'Continuous Integration'],
-        ['QR', 'Quick Response'],
+        ['DoD', 'Definition of Done'],
+        ['CI/CD', 'Continuous Integration / Delivery'],
+        ['RAGAS', 'RAG Assessment Suite'],
         ['PII', 'Personally Identifiable Information'],
       ], { noChrome: true });
     },
   });
 
-  // 2. 통합 아키텍처 개요
   DECK.slide({
     id: 'target-architecture',
     part: 'opening',
-    chap: '통합 아키텍처',
+    chap: '12챕터 아키텍처',
     theme: 'white',
-    title: '전체 아키텍처: LangChain(10%) → LangGraph(20%) → Langfuse v4(30%) → 실무 검증(40%)',
-    notes: '10개 챕터가 모두 하나의 도메인(PayLaw-Guard: 노동법·취업규칙·급여 검산)과 하나의 50건 골든 데이터셋 위에서 이어집니다. 원칙은 계산은 코드가, 해석은 LLM이, 승인은 사람이, 증명은 Langfuse가.',
+    title: '전체 아키텍처: 기반 설계(1~3장) → 프로덕션 관측성(4~6장) → 정밀 검증(7~10장) → 최적화·CI(11~12장)',
+    notes: '12개 챕터가 모두 shared/payroll_engine.py, shared/schemas.py(PayrollAuditReport), data/paylaw_golden_v1.json 위에서 유기적으로 연결됩니다.',
     build(el, A) {
-      const T = title(el, 'SYSTEM ARCHITECTURE', '하나의 도메인으로 관통하는 <span class="hb">4 Parts</span> 와 <span class="hl">1 : 2 : 3 : 4</span> 비율', { y: 52 });
+      const T = title(el, 'SYSTEM ARCHITECTURE · 12 CHAPTERS', '단일 도메인으로 관통하는 <span class="hb">4 Parts · 12 Chapters</span> 검증 루프', { y: 52 });
       A(T.t, 'up', 0, { dur: 0.4 });
 
       const cols = [
-        ['PART 1 · LangChain 10%', 'Ch.01', '에이전트 3대 요소, 사내 vLLM vs 상용 LLM 추상화, 4대 메시지 격리, RunnableLambda 급여 산식 분리', '#DCE6FF', '#1E4FD0'],
-        ['PART 2 · LangGraph 20%', 'Ch.02 ~ Ch.03', '유리조건 우선 ReAct 루프, 최저임금 가드레일, Supervisor 멀티 에이전트, Read-Only MCP, HITL interrupt', '#E6E0FF', '#5B3FD6'],
-        ['PART 3 · Langfuse v4 30%', 'Ch.04 ~ Ch.06', 'AI Gateway(FULL) Zero-Code, PII 마스킹, W3C traceparent 병합, 무배포 프롬프트 승격, 급여일 Pulse', '#FDEFD3', '#9A5B00'],
-        ['PART 4 · 실무 검증 40%', 'Ch.07 ~ Ch.10', '1원 단위 검산, 3대 루브릭·Cohen\'s κ, 50건 골든셋·레드팀, CI/CD 배포 차단 게이트', '#FFE1E1', '#C82333'],
+        ['PART 1 · 에이전트 기반', 'Ch.01 ~ Ch.03', 'init_chat_model 추상화, RunnableLambda 산식 분리, Tool-First + 100만 원 HITL interrupt, Subgraph + PolicyValidator', '#DCE6FF', '#1E4FD0'],
+        ['PART 2 · 프로덕션 관측', 'Ch.04 ~ Ch.06', 'Zero-Code AI Gateway(FULL, <=8KiB 헤더), OTLP v4 + W3C traceparent 단일 병합, Prompt 라벨 무배포 승격', '#FDEFD3', '#9A5B00'],
+        ['PART 3 · 정밀 검증·보안', 'Ch.07 ~ Ch.10', '<1ms 1원 검산 & Score API, RAGAS 비동기(300 vs 800), 노무 Judge(Kappa)·7단계 추론 디버거, 양방향 가드레일·레드팀 30건', '#FFE1E1', '#C82333'],
+        ['PART 4 · 최적화·신뢰성', 'Ch.11 ~ Ch.12', 'Fan-out 낙관적 병렬화, Effort Cascading, 프롬프트 압축(-40% 지연/-30% 비용), Tenacity/Fallback(400·401 제외), CI 게이트', '#E6E0FF', '#5B3FD6'],
       ];
       cols.forEach(([k, ch, d, bg, fg], i) => {
-        const c = card(el, { x: 100 + i * 440, y: 215, w: 410, h: 400, pad: 26 });
+        const c = card(el, { x: 100 + i * 440, y: 215, w: 410, h: 410, pad: 26 });
         c.innerHTML = `<span class="chip" style="background:${bg};color:${fg}">${ch}</span>
-          <div class="h3" style="margin-top:16px;font-size:34px">${k}</div>
-          <div class="b2" style="margin-top:14px;font-size:25px">${d}</div>`;
+          <div class="h3" style="margin-top:16px;font-size:32px">${k}</div>
+          <div class="b2" style="margin-top:14px;font-size:24px">${d}</div>`;
         A(c, 'up', 0.1 + i * 0.08, { dur: 0.4 });
       });
 
-      const bot = card(el, { x: 100, y: 650, w: 1720, h: 285, pad: 28 });
+      const bot = card(el, { x: 100, y: 655, w: 1720, h: 280, pad: 28 });
       bot.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-        <div class="h3">공통 실행 기반: <code>.env.local</code> + <code>ai_provider.py (BaseAIProvider)</code></div>
-        <a class="viz-pill" href="viz/ch01_langchain_paylaw_foundation.html" target="_blank" rel="noopener noreferrer">🎨 Ch.01 시각화 열기 ↗</a>
+        <div class="h3">공통 인프라 &amp; 데이터 계약: <code>infra/</code> + <code>shared/schemas.py (PayrollAuditReport)</code></div>
+        <a class="viz-pill" href="viz/ch12_reliability_cicd.html" target="_blank" rel="noopener noreferrer">🎨 Ch.12 품질 게이트 시각화 ↗</a>
       </div>
-      <div class="b2" style="margin-top:14px">• <b>Any-AI 인터페이스:</b> <code>AI_PROVIDER=vllm | gateway | openai | anthropic | gemini | ollama | offline</code> 설정만으로 전 챕터 모델 교체<br>
-      • <b>핵심 원칙:</b> <span class="hb">계산은 코드가</span> · <span class="hl">해석은 LLM이</span> · <span class="hv">승인은 사람이</span> · <span class="ha">증명은 Langfuse가</span></div>`;
+      <div class="b2" style="margin-top:14px">• <b>물리 DB 분리:</b> <code>infra/postgres/init.sql</code>로 관측용 <code>langfuse_db</code>와 인사·체크포인터용 <code>hr_app_db</code> 엄격 격리<br>
+      • <b>스트리밍 게이트웨이:</b> <code>infra/nginx/gateway.conf</code> 버퍼링 해제(<code>proxy_buffering off</code>) 및 고추론 타임아웃 <code>600s</code> 보장</div>`;
       A(bot, 'up', 0.42, { dur: 0.4 });
 
       abbr(el, [
-        ['vLLM', 'Virtual Large Language Model'],
         ['HITL', 'Human-in-the-Loop'],
-        ['MCP', 'Model Context Protocol'],
         ['OTLP', 'OpenTelemetry Protocol'],
+        ['SSE', 'Server-Sent Events'],
         ['CI/CD', 'Continuous Integration / Delivery'],
       ]);
     },
   });
 
-  // 3. 40시간 커리큘럼 시간표
   DECK.slide({
     id: 'timetable',
     part: 'opening',
-    chap: '40시간 편성표',
+    chap: '12챕터 편성표',
     theme: 'paper',
-    title: '5일 · 40시간 편성표: 챕터별 도달 목표',
-    notes: '하루 8시간(오전 4H · 오후 4H) 5일 과정입니다. 오프라인 폴백 프로바이더가 내장되어 API 키가 없어도 모든 실습이 재현됩니다. 사전 필요 지식은 DevOps와 Prompt Engineering입니다.',
+    title: '12챕터 전체 마스터 편성표 & 완료 기준 (DoD)',
+    notes: '12개 챕터 각각의 구현 모듈과 pytest 완료 기준 요약표입니다.',
     build(el, A) {
-      const T = title(el, 'CURRICULUM · 40 HOURS', '5일 완주 <span class="hb">편성표</span> · 사전 지식 <span class="hl">DevOps · Prompt Engineering</span>', { y: 52 });
+      const T = title(el, 'CURRICULUM · 12 CHAPTERS', '12챕터 완주 <span class="hb">마스터 맵</span> · 사전 지식 <span class="hl">DevOps · Prompt Engineering</span>', { y: 46 });
       A(T.t, 'up', 0, { dur: 0.4 });
 
-      const c = card(el, { x: 100, y: 215, w: 1720, h: 720, pad: 22 });
-      c.innerHTML = `<table class="tbl tbl-sm tbl-timetable">
-        <thead><tr><th>일차 / 시간</th><th>Part (비중)</th><th>챕터</th><th>핵심 도달 목표 및 산출물</th></tr></thead>
+      const c = card(el, { x: 100, y: 195, w: 1720, h: 745, pad: 18 });
+      c.innerHTML = `<table class="tbl tbl-sm tbl-timetable" style="font-size:19px">
+        <thead><tr><th>Part</th><th>챕터</th><th>핵심 모듈</th><th>완료 기준 (Definition of Done)</th></tr></thead>
         <tbody>
-          <tr><td>Day 1 AM · 4H</td><td>LangChain (10%)</td><td><b>Ch.01</b></td><td>3대 요소 · vLLM 추상화 · 4대 메시지 격리 · <code>RunnableLambda</code> 할증 수당 검산</td></tr>
-          <tr><td>Day 1 PM · 4H</td><td rowspan="2">LangGraph (20%)</td><td><b>Ch.02</b></td><td>입사 11개월 연차(법정 11일 vs 사내 8일 무효) 유리조건 우선 · 최저임금 가드레일</td></tr>
-          <tr><td>Day 2 AM · 4H</td><td><b>Ch.03</b></td><td>노동법·사내정책·급여검산 Supervisor · Read-Only MCP · 해고/징계 HITL 승인</td></tr>
-          <tr><td>Day 2 PM · 4H</td><td rowspan="3">Langfuse v4 (30%)</td><td><b>Ch.04</b></td><td>분산 스택 진단 · AI Gateway(FULL) 표준 헤더(8 KiB 이하) · PII 마스킹 평문 유출 0건</td></tr>
-          <tr><td>Day 3 AM · 4H</td><td><b>Ch.05</b></td><td>W3C traceparent 단일 Trace 병합 · 15.8초 병목 해부(→ 2.1초)</td></tr>
-          <tr><td>Day 3 PM · 4H</td><td><b>Ch.06</b></td><td>2027 최저임금 무배포 승격 · 급여 vLLM 강제 · 25일 급여일 Pulse 알람</td></tr>
-          <tr><td>Day 4 AM · 4H</td><td rowspan="4">실무 LLM 검증 (40%)</td><td><b>Ch.07</b></td><td>4단계 검증 피라미드 · 1원 단위 교차 검산 · <code>langfuse-trace-id</code> Score</td></tr>
-          <tr><td>Day 4 PM · 4H</td><td><b>Ch.08</b></td><td>3대 법률 루브릭 · Observation 경로 평가 · Cohen's κ 보정</td></tr>
-          <tr><td>Day 5 AM · 4H</td><td><b>Ch.09</b></td><td>4대 실패 택소노미 · 50건 골든셋 · 레드팀 방어율 100%</td></tr>
-          <tr><td>Day 5 PM · 4H</td><td><b>Ch.10</b></td><td>50건 전수 실험 · 파레토 최적화 · CI/CD 배포 차단 게이트</td></tr>
+          <tr><td rowspan="3"><b>Part 1</b><br>기반 설계</td><td><b>Ch.01</b></td><td><code>chain_payroll.py</code></td><td>급여 10건 <code>PayrollAuditReport</code> 스키마·수당 금액 100% 일치 &amp; 1500토큰 트리밍</td></tr>
+          <tr><td><b>Ch.02</b></td><td><code>graph_tool_first.py</code></td><td><code>thread_id</code> 멀티턴 유지 &amp; 100만 원 이상 정정 <code>interrupt() → Command(resume=...)</code></td></tr>
+          <tr><td><b>Ch.03</b></td><td><code>supervisor_graph.py</code></td><td>사내 불리 조항(연장 1.2배·신입 연차 5일)을 <code>PolicyValidator</code>가 법정 기준으로 교정</td></tr>
+          <tr><td rowspan="3"><b>Part 2</b><br>관측성</td><td><b>Ch.04</b></td><td><code>gateway_client.py</code></td><td>Langfuse SDK 미임포트 Zero-Code 호출, 8 KiB 메타데이터 검증, <code>FULL</code> 모드 적재</td></tr>
+          <tr><td><b>Ch.05</b></td><td><code>hybrid_tracing.py</code></td><td>OTLP <code>v4</code> + W3C <code>traceparent</code> 단일 Trace 트리 병합(중복 Generation 0건)</td></tr>
+          <tr><td><b>Ch.06</b></td><td><code>prompt_loader.py</code></td><td>코드 수정 없이 라벨만 <code>staging → production</code> 승격 시 최저임금 기준 즉시 전환</td></tr>
+          <tr><td rowspan="4"><b>Part 3</b><br>정밀 검증</td><td><b>Ch.07</b></td><td><code>math_verifier.py</code></td><td>&lt; 1ms 1원 단위 검산, 오계산 주입 시 <code>langfuse-trace-id</code>에 <code>score=0</code> 기록</td></tr>
+          <tr><td><b>Ch.08</b></td><td><code>run_ragas_eval.py</code></td><td>비동기 <code>ascore</code> 4대 지표 측정 및 <code>chunk_size=300 vs 800</code> 비교 리포트</td></tr>
+          <tr><td><b>Ch.09</b></td><td><code>labor_judge.py</code></td><td>노무사 20건 대비 일치율 ≥ 85% &amp; <code>content_blocks</code> 7단계 실패 택소노미 자동 식별</td></tr>
+          <tr><td><b>Ch.10</b></td><td><code>run_redteam.py</code></td><td>레드팀 30건 방어율 100% 달성 &amp; 정상 급여 질의 오탐(False Positive) 0%</td></tr>
+          <tr><td rowspan="2"><b>Part 4</b><br>최적화·CI</td><td><b>Ch.11</b></td><td><code>parallel_graph.py</code></td><td>Fan-out 병렬화 + Effort Cascading으로 지연 ≥ 40% 단축, 비용 ≥ 30% 절감, 품질 하락 ≤ 1%p</td></tr>
+          <tr><td><b>Ch.12</b></td><td><code>quality_gate.py</code></td><td>429/5xx 재시도·폴백(400/401 제외) &amp; Golden 50 + RedTeam 30 CI 배포 차단 게이트</td></tr>
         </tbody>
       </table>`;
       A(c, 'up', 0.1, { dur: 0.45 });
 
       abbr(el, [
-        ['AM/PM', '오전 / 오후 세션'],
-        ['κ', 'Cohen\'s Kappa (평가자 일치도)'],
-        ['FULL', 'Gateway 입출력 전체 수집 모드'],
+        ['FP', 'False Positive (정상 요청 오차단)'],
+        ['HITL', 'Human-in-the-Loop'],
+        ['DoD', 'Definition of Done'],
       ]);
     },
   });

@@ -1,0 +1,44 @@
+name: PayLaw-Guard Quality Gate
+
+on:
+  pull_request:
+    paths:
+      - "shared/**"
+      - "data/**"
+      - "chapters/**"
+      - "pyproject.toml"
+      - ".github/workflows/quality_gate.yml"
+  push:
+    branches:
+      - main
+      - develop
+
+jobs:
+  regression-quality-gate:
+    name: "DoD Gate (Math 100% · Schema 100% · Faithfulness >=95% · RedTeam 100% · p95 <=4.0s)"
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: eval
+      PAYLAW_LLM_MODE: offline
+      USE_ML_GUARDRAIL: "false"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --extra dev
+
+      - name: Run Ruff lint check
+        run: uv run ruff check shared chapters visualizer.py
+
+      - name: Run Chapter 01-12 Pytest Suite
+        run: uv run pytest -v
+
+      - name: Run Golden 50 + Red-Team 30 CI/CD Quality Gate
+        run: uv run python chapters/ch12_reliability_cicd/quality_gate.py

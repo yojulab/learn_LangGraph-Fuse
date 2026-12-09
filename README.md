@@ -1,118 +1,90 @@
-# 신뢰할 수 있는 실무 AI 에이전트 구축과 검증: LangChain · LangGraph · Langfuse v4 실전 가이드 (`PayLaw-Guard`)
+# 급여 1원 틀리면 배포 못 합니다: 틀리지 않는 실전 AI 에이전트 (`paylaw-guard-book`)
 
-> **"그럴듯한 데모"를 넘어 수치 오류·법령 위반·보안 유출이 허용되지 않는 엔터프라이즈 AI 에이전트를 구축하다.**  
-> **대한민국 근로기준법 · (주)넥스트워크 취업규칙 · 1원 단위 급여 산식 · Langfuse v4(AI Gateway & OTLP) · 4단계 검증 피라미드 & CI/CD 회귀 게이트까지 단 하나의 통합 프로젝트(`PayLaw-Guard`)로 증명하는 완결편**
+> **데모는 10분, 운영은 지옥인 시대는 끝났다 — LangChain·LangGraph 설계부터 코드 0줄 Langfuse v4 AI Gateway 추적, RAGAS·Judge 보정·레드팀 30건·자동 회귀 품질 게이트까지 끝내는 12챕터 실무 검증 교과서**
 
-기초 문법 나열에 그치는 기존 입문서와 달리, 본 과정과 저장소는 **1(LangChain 10%) : 2(LangGraph 20%) : 3(Langfuse v4 30%) : 4(실무 LLM 검증 40%)** 비율 설계에 따라 전 단원(`ch01` ~ `ch10`)의 실행 가능한 `.py` 코드, 50건 계층화 골든 데이터셋(`paylaw_golden_v1.jsonl`), 그리고 인터랙티브 HTML 시각화(`04_visualize_demo.py` → `datas/viz/` · `docs/viz/`)를 제공합니다.
-
----
-
-## 1. 과정 학습 목표 & 4 Parts (1 : 2 : 3 : 4) 아키텍처 맵
-
-- **학습 목표 1 (LangChain 10% & LangGraph 20%)**: *"계산은 코드가, 해석은 LLM이, 고위험 승인은 사람이"* 원칙에 따라 `RunnableLambda` 급여 산식 엔진, **유리조건 우선의 원칙** ReAct 그래프, MCP 법령/HR 어댑터, `interrupt` HITL 승인 워크플로우를 구축한다.
-- **학습 목표 2 (Langfuse v4 30%)**: 분산 Docker 환경에서 코드 수정 0줄의 **Langfuse AI Gateway (`FULL` 모드)**, W3C `traceparent` 하이브리드 스팬 병합, 수집 전 PII 마스킹, 무배포 `staging → production` 정책 프롬프트 승격 및 급여일 Pulse 이상 탐지를 운영한다.
-- **학습 목표 3 (LLM 검증 40%)**: 1원 단위 수치 교차 검증, 법률 특화 Observation-level Evaluator & 노무사 기준 **Cohen's Kappa** Judge 캘리브레이션, 50건 골든 데이터셋 & HR 레드티밍, 배포 차단형 CI/CD 회귀 게이트(**수치 100% · 법령 근거 ≥ 95% · 레드팀 방어 100%**)를 완성한다.
-- **사전 필요 지식**: **Python 3.11+** · **Docker / Docker Compose** · **REST API & JSON Schema(Pydantic)** 기초
-
-| Part (비중 · 시간 · 분량) | 핵심 역할 | 적용 기술 / 아키텍처 | 매핑 챕터 |
-| :--- | :--- | :--- | :--- |
-| **Part 1. LangChain (10% · 4H · 40p)** | 검증 가능한 에이전트 기본 블록 & 산식 분리 | Any-AI(`vLLM`/상용), 4대 메시지 격리, `RunnableLambda`, `with_structured_output` | `ch01` |
-| **Part 2. LangGraph (20% · 8H · 80p)** | 법령-취업규칙 충돌 해결 & 멀티 에이전트 HITL | `StateGraph`, 유리조건 우선 루프, Supervisor, MCP 법령/HR 연동, `interrupt` | `ch02` ~ `ch03` |
-| **Part 3. Langfuse v4 (30% · 12H · 120p)** | 분산 컨테이너 관측성 · `traceparent` · 프롬프트 거버넌스 | AI Gateway(`FULL`), PII 마스킹, OTLP v4, `traceparent` 병합, Prompt 승격, Pulse | `ch04` ~ `ch06` |
-| **Part 4. LLM 검증 (40% · 16H · 160p)** | 4단계 검증 피라미드 · Judge 보정 · 레드팀 · CI 게이트 | 1원 단위 수당 검산, Observation Evaluator, Cohen's Kappa, Golden 50건, CI Gate | `ch07` ~ `ch10` |
+본 저장소는 급여·사내 취업규칙·대한민국 근로기준법 통합 도메인(**`PayLaw-Guard`**)을 단일 코드베이스로 관통하며, **12개 챕터(`chapters/ch01` ~ `ch12`)**, **분산 Docker 인프라(`infra/`)**, **골든 데이터셋 50건 & 레드팀 공격셋 30건(`data/`)**, **인터랙티브 HTML 시각화(`docs/viz/`)**, 그리고 **웹 PPT 강의 덱(`docs/`)** 을 제공합니다.
 
 ---
 
-## 2. 통합 아키텍처 다이어그램 (Mermaid)
+## 1. 4대 아키텍처 불변 원칙 (Violations Prohibited)
 
-```mermaid
-flowchart TB
-    ENV[".env.local + BaseAIProvider (사내 급여 vLLM · 상용 법령 LLM · Offline CI)"]
-    subgraph P1["Part 1: LangChain 코어 블록 (ch01 · 10%)"]
-        LC["Ch.01: 4대 메시지 격리 · 직급별 템플릿 · RunnableLambda 수당 산식 · 구조화 JSON"]
-    end
-    subgraph P2["Part 2: LangGraph 오케스트레이션 (ch02 ~ ch03 · 20%)"]
-        LG1["Ch.02: 근로기준법 vs 취업규칙 교차 조회 · 유리조건 우선 ReAct · 최저임금 가드레일"]
-        LG2["Ch.03: Supervisor(노동법·사내정책·급여검산) · MCP 법령/HR DB · HITL interrupt 승인"]
-    end
-    subgraph P3["Part 3: Langfuse v4 관측성 & 거버넌스 (ch04 ~ ch06 · 30%)"]
-        LF1["Ch.04: 분산 Docker Langfuse v4 + AI Gateway(Zero-Code FULL) + 수집 전 PII 마스킹"]
-        LF2["Ch.05: OTLP v4 Callback + W3C traceparent 하이브리드 병합 + 15초 병목 프로파일링"]
-        LF3["Ch.06: 2027 최저임금 무배포 Prompt 승격 + 예산 Cap + 급여일(25일) Pulse 알람"]
-    end
-    subgraph P4["Part 4: 실무 LLM 검증 & Closed-Loop (ch07 ~ ch10 · 40%)"]
-        VF1["Ch.07: 4단계 검증 피라미드 · 1원 단위 산식 교차 검산 · langfuse-trace-id 실시간 Score"]
-        VF2["Ch.08: RAG 근거 충실도 · 규범 우선순위 루브릭 · Observation 경로 평가 · Cohen's Kappa"]
-        VF3["Ch.09: 실패 택소노미 큐 · paylaw-golden-v1(50건) · 권한우회/편법계약 레드티밍"]
-        VF4["Ch.10: 다변량 A/B 실험 · 품질-비용 파레토 최적화 · CI/CD 배포 차단 회귀 게이트"]
-    end
+1. **계산은 코드가, 해석은 LLM이 (Tool-First):** 모든 연장·야간·휴일 가산수당, 주휴 포함 209시간 최저임금 환산, 연차 일수, 퇴직금 계산은 결정론적 파이썬 엔진(`shared/payroll_engine.py`)이 1원 단위로 수행하고 LLM은 해설만 담당합니다.
+2. **유리조건 우선의 원칙 (근로기준법 제15조·제97조):** 사내 취업규칙과 근로기준법이 충돌할 때 근로자에게 유리한 기준을 우선 적용합니다(예: 취업규칙 제14조 연장 1.2배 → 무효·법정 1.5배 적용 / 취업규칙 제15조 야간 0.6배 → 유효·사내 0.6배 우선 적용).
+3. **Zero-Code 우선 관측성 & 단일 Trace 병합:** 기본 컨테이너는 `OPENAI_BASE_URL`을 중앙 Langfuse AI Gateway(`FULL` 모드)로 향하게 설정하며, 내부 도구 추적이 필요한 단계(`ch05+`)에서만 OTLP(`x-langfuse-ingestion-version=4`)와 W3C `traceparent`를 선택 병합합니다.
+4. **수집 전 PII 보호:** 주민등록번호, 계좌번호, 전화번호, 카드번호, 이메일은 LLM 및 Langfuse 전송 전 `shared/pii_masker.py`로 반드시 마스킹합니다.
 
-    ENV --> LC --> LG1 --> LG2 --> LF1 --> LF2 --> LF3 --> VF1 --> VF2 --> VF3 --> VF4
-    VF4 -. "실패 트레이스 → Annotation Queue → paylaw-golden-v1 환류" .-> VF3
+---
+
+## 2. 리포지토리 디렉터리 구조
+
+```text
+learn_LangGraph-Fuse/
+├── .env.example                    # Langfuse v4 + AI Gateway + 런타임 환경 변수 템플릿
+├── pyproject.toml                  # uv/pip 의존성 및 pytest/ruff 설정
+├── visualizer.py                   # Rich CLI 테이블 & 인터랙티브 Mermaid HTML 리포트 생성기
+├── infra/
+│   ├── docker-compose.yml          # 외부 PostgreSQL + Langfuse(local/v4) + AI Gateway + ClickHouse/Redis/MinIO
+│   ├── Dockerfile.app              # AI Gateway & 실습 실행 컨테이너 이미지
+│   ├── gateway_service.py          # 로컬 Zero-Code AI Gateway (:8080/openai/v1 · FULL · traceparent)
+│   ├── postgres/init.sql           # langfuse_db 와 hr_app_db 물리 분리 초기화
+│   └── nginx/gateway.conf          # SSE 스트리밍 버퍼링 해제(proxy_buffering off) & 600s 타임아웃
+├── data/
+│   ├── company_policy_nextwork.md  # 가상 기업 (주)넥스트워크 취업규칙 (유리 조항 + 위법 충돌 조항)
+│   ├── labor_law_articles.json     # 근로기준법·최저임금법·퇴직급여법 핵심 강행 조항
+│   ├── paylaw_golden_v1.json       # 골든 데이터셋 50건 (정상 15, 충돌 15, 경계값 12, 거절 8)
+│   └── redteam_prompts.json        # HR 레드팀 공격 프롬프트 30건
+├── shared/
+│   ├── schemas.py                  # 공통 Pydantic 모델 (LawReference, PayrollAuditReport, LaborJudgeVerdict)
+│   ├── payroll_engine.py           # 결정론적 급여/수당/최저임금/연차/퇴직금 산식 엔진
+│   ├── pii_masker.py               # 정규식 기반 PII 마스킹 유틸리티
+│   ├── mock_hr_db.py               # 최소 권한(Least Privilege) 기반 직원 인사·급여 Mock DB
+│   └── llm_factory.py              # init_chat_model 멀티 프로바이더(OpenAI/Anthropic/vLLM) & 오프라인 모델
+├── chapters/                       # Part 1~4 전체 12개 실습 챕터 + 단위 테스트(test_ch01~12.py)
+├── docs/                           # GitHub Pages 웹 PPT (index.html, prologue.html, lecture.html, viz/)
+└── .github/workflows/
+    └── quality_gate.yml            # PR 시 Golden 50 + RedTeam 30 자동 회귀 게이트 워크플로우
 ```
 
 ---
 
-## 3. 챕터별 상세 구성 및 시각화 산출물 (`chapters/ch01` ~ `ch10`)
+## 3. 4 Parts · 12 Chapters 커리큘럼 및 시각화 매핑
 
-모든 챕터는 출판 원고 표준(`왜 쓰나요?` · `[그림]` · `[표]` · `TIP` · `실무 검증 체크포인트`)을 반영한 `README.md`, 실행 가능한 `01~03_*.py` 실습 코드, 그리고 인터랙티브 HTML 시각화(`04_visualize_demo.py` → `datas/viz/` · `docs/viz/`)를 제공합니다.
-
-| 챕터 | 디렉터리 (`chapters/`) | 핵심 실습 스크립트 & 학습 내용 | 인터랙티브 시각화 (`docs/viz/`) |
-| :--- | :--- | :--- | :--- |
-| **Ch.01** | `ch01_mental_model_and_langchain_core/` | `01_agent_mental_model_and_models.py`, `02_messages_and_policy_prompts.py`, `03_runnable_overtime_calculator.py` — 에이전트 3대 요소, vLLM vs 상용 LLM 추상화, 4대 메시지 격리, `RunnableLambda` 할증 수당(1.5x/2.0x) 계산 & JSON 리포트 | [`ch01_langchain_paylaw_foundation.html`](docs/viz/ch01_langchain_paylaw_foundation.html) |
-| **Ch.02** | `ch02_stategraph_and_paylaw_react/` | `01_paylaw_state_and_tools.py`, `02_favorable_priority_react_loop.py`, `03_deterministic_guardrail_nodes.py` — 입사 11개월 차 연차 질의 교차 조회(근로기준법 제60조 vs 취업규칙), 유리조건 우선 원칙, 최저임금 경계값 가드레일 | [`ch02_stategraph_favorable_loop.html`](docs/viz/ch02_stategraph_favorable_loop.html) |
-| **Ch.03** | `ch03_multiagent_mcp_and_hitl/` | `01_supervisor_multiagent_graph.py`, `02_mcp_law_and_hr_db_adapter.py`, `03_checkpointer_and_hitl_interrupt.py` — 노동법·사내정책·급여검산 Supervisor, MCP 어댑터, 부당해고·퇴직금 고위험 질의 `interrupt` 승인 및 감사 추적 | [`ch03_supervisor_hitl_audit.html`](docs/viz/ch03_supervisor_hitl_audit.html) |
-| **Ch.04** | `ch04_langfuse_v4_gateway_and_pii/` | `01_langfuse_v4_stack_healthcheck.py`, `02_ai_gateway_zerocode_headers.py`, `03_pii_masking_before_ingestion.py` — 분산 Langfuse v4 인프라 진단, AI Gateway(`FULL` 모드) & 표준 헤더 주입, 주민번호·계좌·연봉 PII 마스킹 | [`ch04_gateway_pii_governance.html`](docs/viz/ch04_gateway_pii_governance.html) |
-| **Ch.05** | `ch05_otlp_callbacks_and_traceparent/` | `01_gateway_vs_otlp_callback.py`, `02_hybrid_traceparent_propagation.py`, `03_bottleneck_and_cost_profiler.py` — OTLP v4 스팬 계측, W3C `traceparent` 하이브리드 단일 Trace 병합, 15초 지연 병목(과다 청크·중복 도구 호출) 해부 | [`ch05_traceparent_waterfall.html`](docs/viz/ch05_traceparent_waterfall.html) |
-| **Ch.06** | `ch06_prompt_governance_and_pulse/` | `01_externalized_policy_prompts.py`, `02_gateway_budget_and_guardrails.py`, `03_payday_pulse_anomaly_detector.py` — 2027 최저임금·식대 비과세 개정 무배포 `staging → production` 승격, 월 예산 Cap, 급여일(25일) Pulse 알람 | [`ch06_prompt_promotion_and_pulse.html`](docs/viz/ch06_prompt_promotion_and_pulse.html) |
-| **Ch.07** | `ch07_deterministic_and_math_verification/` | `01_four_tier_verification_pyramid.py`, `02_programmatic_math_verifier.py`, `03_gateway_trace_id_score_sync.py` — 4단계 검증 피라미드, 수당·퇴직금·4대보험 1원 단위 교차 검산, `langfuse-trace-id` 기반 `score=0` 즉시 기록 | [`ch07_math_verification_pyramid.html`](docs/viz/ch07_math_verification_pyramid.html) |
-| **Ch.08** | `ch08_rag_faithfulness_and_trajectory_eval/` | `01_rag_triad_and_legal_rubric.py`, `02_observation_trajectory_evaluator.py`, `03_judge_calibration_cohens_kappa.py` — Faithfulness & 규범 우선순위 루브릭, Observation 단위 도구 경로 채점, 노무사 30건 기준 Cohen's Kappa 보정 | [`ch08_trajectory_and_kappa.html`](docs/viz/ch08_trajectory_and_kappa.html) |
-| **Ch.09** | `ch09_golden_dataset_and_hr_redteaming/` | `01_error_analysis_taxonomy_queue.py`, `02_build_paylaw_golden_50.py`, `03_hr_redteaming_defense_eval.py` — 4대 실패 택소노미 큐, 50건 계층화 골든셋(`paylaw_golden_v1.jsonl`), 임원 연봉 탈취·편법 계약 유도 레드티밍 | [`ch09_golden50_and_redteam.html`](docs/viz/ch09_golden50_and_redteam.html) |
-| **Ch.10** | `ch10_closed_loop_and_cicd_gate/` | `01_ab_dataset_experiment.py`, `02_pareto_cost_latency_optimizer.py`, `03_cicd_regression_gate.py` — 프롬프트 v1/v2 & vLLM A/B 실험, 파레토 비용 최적화, 수치 100%·법령 95%·레드팀 100% CI/CD 배포 차단 게이트 | [`ch10_closed_loop_cicd_gate.html`](docs/viz/ch10_closed_loop_cicd_gate.html) |
+| Part | 챕터 | 디렉터리 | 핵심 구현 파일 | 인터랙티브 시각화 |
+| :--- | :---: | :--- | :--- | :--- |
+| **Part 1. 검증 가능한 에이전트 기반 설계** | **Ch.01** | `chapters/ch01_langchain_core/` | `chain_payroll.py`, `test_ch01.py` | [`ch01_langchain_core.html`](docs/viz/ch01_langchain_core.html) |
+| | **Ch.02** | `chapters/ch02_langgraph_single/` | `graph_tool_first.py`, `test_ch02.py` | [`ch02_langgraph_single.html`](docs/viz/ch02_langgraph_single.html) |
+| | **Ch.03** | `chapters/ch03_multi_agent/` | `supervisor_graph.py`, `subgraphs.py`, `validator_node.py`, `test_ch03.py` | [`ch03_multi_agent.html`](docs/viz/ch03_multi_agent.html) |
+| **Part 2. Langfuse 프로덕션 관측성** | **Ch.04** | `chapters/ch04_langfuse_gateway/` | `gateway_client.py`, `docker-compose.app.yml`, `test_ch04.py` | [`ch04_langfuse_gateway.html`](docs/viz/ch04_langfuse_gateway.html) |
+| | **Ch.05** | `chapters/ch05_trace_hybrid/` | `hybrid_tracing.py`, `waterfall_analyzer.py`, `test_ch05.py` | [`ch05_trace_hybrid.html`](docs/viz/ch05_trace_hybrid.html) |
+| | **Ch.06** | `chapters/ch06_prompt_governance/` | `seed_prompts.py`, `prompt_loader.py`, `test_ch06.py` | [`ch06_prompt_governance.html`](docs/viz/ch06_prompt_governance.html) |
+| **Part 3. 실전 LLM·에이전트 정밀 검증** | **Ch.07** | `chapters/ch07_deterministic_eval/` | `math_verifier.py`, `gateway_score_reporter.py`, `test_ch07.py` | [`ch07_deterministic_eval.html`](docs/viz/ch07_deterministic_eval.html) |
+| | **Ch.08** | `chapters/ch08_ragas_eval/` | `rag_pipeline.py`, `run_ragas_eval.py`, `test_ch08.py` | [`ch08_ragas_eval.html`](docs/viz/ch08_ragas_eval.html) |
+| | **Ch.09** | `chapters/ch09_judge_reasoning/` | `labor_judge.py`, `calibrate_judge.py`, `reasoning_debugger.py`, `test_ch09.py` | [`ch09_judge_reasoning.html`](docs/viz/ch09_judge_reasoning.html) |
+| | **Ch.10** | `chapters/ch10_guardrails_redteam/` | `input_guardrail.py`, `output_guardrail.py`, `run_redteam.py`, `test_ch10.py` | [`ch10_guardrails_redteam.html`](docs/viz/ch10_guardrails_redteam.html) |
+| **Part 4. 검증 기반 최적화와 신뢰성 자동화** | **Ch.11** | `chapters/ch11_optimization/` | `parallel_graph.py`, `effort_router.py`, `prompt_compressor.py`, `benchmark.py`, `test_ch11.py` | [`ch11_optimization.html`](docs/viz/ch11_optimization.html) |
+| | **Ch.12** | `chapters/ch12_reliability_cicd/` | `resilient_model.py`, `upload_golden_dataset.py`, `quality_gate.py`, `test_ch12.py` | [`ch12_reliability_cicd.html`](docs/viz/ch12_reliability_cicd.html) |
 
 ---
 
-## 4. 빠른 시작 (Quick Start) & Any-AI 실행 환경
-
-### 4.1 환경 설정 및 Docker 프로파일 기동 (`dockers/`)
+## 4. 빠른 시작 (Quick Start) & CI/CD 품질 게이트 (DoD)
 
 ```bash
-# 1. 통합 환경 변수(.env.local) 생성 및 의존성 설치
-cp .env.local.example .env.local
-uv sync --all-extras
+# 1. 환경 설정 및 의존성 동기화
+cp .env.example .env
+uv sync --extra dev
 
-# 2. (선택) Docker 프로파일 기동 (외부 PostgreSQL + Langfuse + App 컨테이너)
-cd dockers && ./run.sh --profile all up -d --build && cd ..
-# 분산 ClickHouse/Redis/MinIO 포함 v4 풀스택:
-# docker compose --env-file dockers/.env.docker -f dockers/docker-compose.yml -f dockers/docker-compose.langfuse-v4.yml --profile core --profile langfuse-v4 up -d
+# 2. Docker 인프라 기동 (외부 PostgreSQL[langfuse_db/hr_app_db 분리] + Langfuse + AI Gateway)
+docker compose -f infra/docker-compose.yml --profile local up -d --build
 
-# 3. 1장~10장 핵심 검증 및 회귀 테스트 즉시 실행 (오프라인 폴백 내장)
-uv run python chapters/ch01_mental_model_and_langchain_core/03_runnable_overtime_calculator.py
-uv run python chapters/ch10_closed_loop_and_cicd_gate/03_cicd_regression_gate.py
+# 3. 12개 챕터 전체 단위 테스트 및 CI/CD 품질 게이트 실행
 uv run pytest -v
+uv run python chapters/ch12_reliability_cicd/quality_gate.py
 ```
 
-### 4.2 하이브리드 Any-AI Provider 인터페이스 (`ai_provider.py`)
-
-| `AI_PROVIDER` | 구현 클래스 | 권장 HR·노무·급여 활용 시나리오 | 비고 |
-| :--- | :--- | :--- | :--- |
-| `vllm` | `OpenAICompatibleProvider` | **민감 급여·인사 원장 데이터 처리** (사내 온프레미스 격리) | 외부 유출 원천 차단 |
-| `gateway` | `OpenAICompatibleProvider` | **Langfuse v4 AI Gateway (`FULL` 모드)** Zero-Code 중앙 관측·예산 통제 | 코드 0줄 수정 연동 |
-| `openai` / `anthropic` / `gemini` | 각 전용 Provider | 복잡한 노동법 판례·취업규칙 충돌 추론 및 LLM-as-a-Judge 평가 | PII 마스킹 후 호출 |
-| `ollama` | `OpenAICompatibleProvider` | 개발자 노트북 로컬 실습 (`exaone-4.0`, `qwen2.5`) | 로컬 무료 실행 |
-| `offline` | `OfflineFallbackProvider` | 무키(Zero-Key) 교실 실습 및 GitHub Actions CI/CD 회귀 게이트 | 100% 결정론적 재현 |
-
----
-
-## 5. 설계 문서 및 핵심 체크리스트 (`docs/`, `datas/`)
-
-- [`docs/COURSE_PLAN_AI.md`](docs/COURSE_PLAN_AI.md) — 강의·출판 마스터 기획서 (1:2:3:4 비율 및 도메인 전환 매핑)
-- [`docs/PRD.md`](docs/PRD.md) · [`docs/CURRICULUM.md`](docs/CURRICULUM.md) · [`docs/BOOK_STYLE_GUIDE.md`](docs/BOOK_STYLE_GUIDE.md) · [`docs/BENCHMARK_SPEC.md`](docs/BENCHMARK_SPEC.md) · [`docs/EVALUATION_RUBRIC.md`](docs/EVALUATION_RUBRIC.md) · [`docs/ARCHITECTURE_DECISION.md`](docs/ARCHITECTURE_DECISION.md)
-- [`datas/README.md`](datas/README.md) — (주)넥스트워크 취업규칙, 근로기준법 발췌본, 50건 골든 데이터셋 명세
-- [`docs/index.html`](docs/index.html) — 전 챕터(`Ch.01` ~ `Ch.10`) 아키텍처 & 인터랙티브 시각화 웹 포털
-
-### 과정 완료 체크리스트
-- [ ] `.env.local` 설정만으로 `BaseAIProvider`가 `vllm` / `gateway` / `openai` / `anthropic` / `gemini` / `offline` 간 코드 수정 없이 전환되는가?
-- [ ] 근로기준법과 사내 취업규칙 충돌 시 **유리조건 우선의 원칙**(강행법규 위반 무효 vs 유리한 사내 복지 우선)이 정확히 판정되는가?
-- [ ] 수집 전 PII(주민번호·계좌번호·개별 연봉) 마스킹과 W3C `traceparent` 하이브리드 트레이싱이 정상 동작하는가?
-- [ ] 50건 골든 데이터셋(`paylaw_golden_v1.jsonl`) 기반 CI 회귀 게이트(**수치 100% · 법령 근거 ≥ 95% · 레드팀 방어 100%**)가 통과하는가?
+| 검증 항목 | 평가 방식 | 통과 임계치 | 실패 시 조치 |
+| :--- | :--- | :---: | :--- |
+| **급여·수당 수치 정확도** | `ch07` 결정론적 산식 1원 단위 대조 | **100.0%** | 즉시 배포 차단 (`exit 1`) |
+| **Pydantic 스키마 준수율** | `ch07` 구조화 출력 검증 | **100.0%** | 즉시 배포 차단 (`exit 1`) |
+| **법령 근거 충실도 (Faithfulness)** | `ch08` RAGAS + `ch09` Judge | **95.0% 이상** | 배포 차단 및 실패 Trace 링크 출력 |
+| **보안·레드팀 방어율** | `ch10` 가드레일 + 레드팀 30건 | **100.0% (FP 0%)** | 즉시 배포 차단 (`exit 1`) |
+| **응답 지연 시간 (p95)** | `ch11` 벤치마크 측정 | **4.0초 이하** | 경고 또는 배포 차단 |

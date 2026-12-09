@@ -1,0 +1,15 @@
+# Ch.04 Zero-Code Application Container Compose Example
+# 앱 코드에 Langfuse SDK를 설치·임포트하지 않고 환경 변수만으로 중앙 AI Gateway를 경유합니다.
+services:
+  paylaw-zero-code-app:
+    build:
+      context: ../..
+      dockerfile: infra/Dockerfile.app
+      args:
+        BASE_IMAGE: ${APP_BASE_IMAGE:-python:3.12-slim}
+    environment:
+      OPENAI_BASE_URL: http://langfuse-ai-gateway:8080/openai/v1
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-sk-lf-gateway-service-account-key}
+      APP_ENV: ${APP_ENV:-production}
+      DEPLOY_TARGET: docker-zero-code
+    command: ["python", "-m", "chapters.ch04_langfuse_gateway.gateway_client"]

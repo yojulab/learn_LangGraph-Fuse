@@ -1,172 +1,124 @@
 (function () {
-  const { title, card, abbr, beforeAfter, cmdWin, buildLabSlide, vizLayout } = UI;
+  const { beforeAfter, cmdWin, buildLabSlide } = UI;
 
-  // Ch.02 원리 & 개선 + 규범 충돌 매트릭스
+  // Ch.04 Zero-Code AI Gateway
   DECK.slide({
-    id: 'ch02-principle',
+    id: 'ch04-principle',
     part: 'p2',
-    chap: 'Ch.02 원리 · 개선',
+    chap: 'Ch.04 Zero-Code Gateway',
     theme: 'white',
-    title: 'Ch.02 원리와 개선: 단일 사규 RAG(8일 오답) → StateGraph 교차 조회 + 유리조건 우선',
-    notes: '입사 11개월 개근 직원의 연차는 근로기준법 제60조 제2항에 따라 11일입니다. 사내 취업규칙 제24조의 8일 상한은 제15조·제97조에 의해 무효입니다. 반대로 야간 가산 60%와 3년 근속 리프레시 +2일은 근로자에게 유리하므로 사내 규정을 우선합니다.',
+    title: 'Ch.04 Zero-Code Langfuse AI Gateway (FULL 모드) 및 표준 헤더 8 KiB 가드',
+    notes: '앱 코드에 import langfuse를 한 줄도 넣지 않고 OPENAI_BASE_URL과 표준 헤더만으로 중앙 관측성을 확보합니다.',
     build(el, A) {
       beforeAfter(el, A, {
-        kicker: 'PART 2 · CH.02 PRINCIPLE & IMPROVEMENT',
-        heading: '원리와 개선: <span class="hr">사규만 검색</span> &rarr; <span class="hl">법령·사규 교차 + 유리조건 우선</span>',
-        h: 400,
+        kicker: 'PART 2 · CH.04 ZERO-CODE AI GATEWAY',
+        heading: 'Ch.04: <span class="hr">컨테이너별 SDK 강결합</span> &rarr; <span class="hl">Zero-Code AI Gateway</span>',
+        h: 440,
         before: {
-          title: '"취업규칙 제24조: 최대 8일입니다" (위법 오답)',
+          title: '모든 마이크로서비스에 관측 SDK 직접 침투',
           items: [
-            '• <b>단일 RAG:</b> 사내 문서만 조회하고 END — 강행법규(근로기준법 제60조) 미조회',
-            '• <b>되묻기 없음:</b> 일 통상임금이 빠져도 임의 수치를 가정해 계산',
+            '• <b>배포 결합도 폭발:</b> SDK 메이저 업그레이드마다 전사 에이전트 컨테이너 재빌드 필요',
+            '• <b>헤더 오버플로우:</b> 비대해진 메타데이터 헤더로 Nginx 400 Bad Request 장애 유발',
           ],
         },
         after: {
-          title: 'StateGraph: 조회 → 충돌 판정 → 가드레일',
-          viz: [['Ch.02 시각화', 'viz/ch02_stategraph_favorable_loop.html']],
+          title: 'base_url + 표준 헤더(<= 8 KiB) + FULL 모드',
+          viz: [['Ch.04 시각화', 'viz/ch04_langfuse_gateway.html']],
           items: [
-            '• <b>결정론적 엣지:</b> <code>lookup_law → lookup_policy → resolve_conflict</code> 고정, <code>max(법정, 사내)</code> 유리조건 판정',
-            '• <b>가드레일:</b> 시급 <code>10,319원</code> BLOCKED / <code>10,320원</code> PASS',
+            '• <b>Zero-Code 연동:</b> <code>import langfuse</code> 0줄, <code>openai.OpenAI(base_url=..., default_headers=...)</code>',
+            '• <b>표준 헤더 거버넌스:</b> <code>langfuse-environment</code>, <code>langfuse-tags</code>, <code>langfuse-metadata</code>(8 KiB 검증), <code>langfuse-session-id</code>',
           ],
         },
-        abbr: [
-          ['ReAct', 'Reasoning + Acting'],
-          ['RAG', 'Retrieval-Augmented Generation'],
+        abbr: [['AST', 'Abstract Syntax Tree'], ['KiB', 'Kibibyte (1,024 Bytes)']],
+      });
+      cmdWin(el, A, {
+        y: 680, h: 245, title: 'Ch.04 실행 & AST 무임포트 검증',
+        lines: [
+          ['uv run python -m chapters.ch04_langfuse_gateway.gateway_client', 'Gateway FULL 호출 & trace-id 추출'],
+          ['uv run pytest chapters/ch04_langfuse_gateway/test_ch04.py -v', 'SDK 미임포트 & 8 KiB 상한 검증'],
         ],
       });
-
-      const c = card(el, { x: 100, y: 640, w: 1720, h: 300, pad: 16 });
-      c.innerHTML = `<table class="tbl tbl-sm">
-        <thead><tr><th>충돌 항목</th><th>근로기준법 (강행)</th><th>(주)넥스트워크 취업규칙</th><th>최종 채택</th><th>근거</th></tr></thead>
-        <tbody>
-          <tr><td>입사 11개월 개근 연차</td><td><b>11일</b> (제60조 ②)</td><td>최대 8일 (제24조 ②)</td><td><span class="verdict pass">법정 11일</span></td><td>제15조·제97조 (사규 무효)</td></tr>
-          <tr><td>야간 근로 가산율</td><td>50% (제56조 ③)</td><td><b>60%</b> (제32조 ②)</td><td><span class="verdict pass">사내 60%</span></td><td>유리조건 우선</td></tr>
-          <tr><td>만 3년(38개월) 근속 연차</td><td>16일</td><td><b>18일</b> (+리프레시 2일)</td><td><span class="verdict pass">사내 18일</span></td><td>유리조건 우선</td></tr>
-        </tbody>
-      </table>`;
-      A(c, 'up', 0.32, { dur: 0.4 });
     },
   });
 
-  // Ch.02 실습
+  // Ch.05 OTLP v4 + W3C traceparent
   DECK.slide({
-    id: 'ch02-lab',
+    id: 'ch05-principle',
     part: 'p2',
-    chap: 'Ch.02 실습',
+    chap: 'Ch.05 하이브리드 Trace',
     theme: 'paper',
-    title: 'Ch.02 실습: 유리조건 우선 ReAct 연차 판정',
-    notes: '입사 11개월 개근(기사용 3일, 일 통상임금 160,000원) → 법정 11일 채택, 미사용 8일 × 160,000원 = 1,280,000원. 38개월 근속은 사내 18일이 법정 16일보다 유리하여 사내 규정을 채택합니다.',
+    title: 'Ch.05 OTLP(x-langfuse-ingestion-version=4) + W3C traceparent 단일 병합',
+    notes: '앱 내부 RAG/산식 Span과 중앙 AI Gateway의 LLM Generation을 W3C traceparent로 병합하고 중복 Generation 집계를 제거합니다.',
+    build(el, A) {
+      beforeAfter(el, A, {
+        kicker: 'PART 2 · CH.05 HYBRID DISTRIBUTED TRACING',
+        heading: 'Ch.05: <span class="hr">트레이스 파편화·이중 집계</span> &rarr; <span class="hl">W3C traceparent 단일 트리</span>',
+        h: 440,
+        before: {
+          title: 'Gateway 로그와 앱 내부 도구 Span이 분리됨',
+          items: [
+            '• <b>블랙박스 내부 지연:</b> 6초 지연 중 RAG가 느린지 LLM TTFT가 느린지 식별 불가',
+            '• <b>중복 비용 집계:</b> 앱에 <code>langfuse.openai</code>까지 켜면 동일 호출 토큰이 2배로 왜곡',
+          ],
+        },
+        after: {
+          title: '[Trace] → [Graph Span] → [Tool] + [Gateway Gen]',
+          viz: [['Ch.05 시각화', 'viz/ch05_trace_hybrid.html']],
+          items: [
+            '• <b>OTLP v4 표준:</b> <code>x-langfuse-ingestion-version=4</code> 헤더 + <code>traceparent</code> 전파로 단일 32-hex ID 병합',
+            '• <b>워터폴 분석기:</b> <code>waterfall_analyzer.py</code>로 RAG vs Tool vs LLM TTFT 지연 비중 콘솔 시각화',
+          ],
+        },
+        abbr: [['W3C', 'World Wide Web Consortium'], ['TTFT', 'Time To First Token']],
+      });
+      cmdWin(el, A, {
+        y: 680, h: 245, title: 'Ch.05 하이브리드 워터폴 분석 실행',
+        lines: [
+          ['uv run python -m chapters.ch05_trace_hybrid.waterfall_analyzer', '단일 Trace 워터폴 콘솔 표 출력'],
+          ['uv run pytest chapters/ch05_trace_hybrid/test_ch05.py -v', '단일 트리 병합 & 중복 0건 테스트'],
+        ],
+      });
+    },
+  });
+
+  // Ch.06 Prompt Governance
+  DECK.slide({
+    id: 'ch06-lab',
+    part: 'p2',
+    chap: 'Ch.06 프롬프트 거버넌스',
+    theme: 'white',
+    title: 'Ch.06 실습: 무배포 프롬프트 라벨 승격 (2026 → 2027 최저임금 즉시 전환)',
+    notes: 'A 키를 누르면 seed_prompts.py와 prompt_loader.py 모범 답안을 확인할 수 있습니다.',
     build(el, A) {
       buildLabSlide(el, A, {
-        id: 'lab-ch02',
-        kicker: 'PART 2 · CHAPTER 02 HANDS-ON',
-        heading: '실습 미션: <span class="hb">StateGraph</span> 로 법령 vs 사규 충돌 판정',
-        missionTitle: '11개월 연차(법정 11일 vs 사내 8일) 판정 그래프',
-        duration: '50분',
+        id: 'lab-ch06',
+        kicker: 'PART 2 · CHAPTER 06 HANDS-ON',
+        heading: '실습: <span class="hb">Prompt Management</span> 무배포 라벨 승격',
+        missionTitle: '코드 0줄 수정으로 2027 최저임금 고시 반영하기',
+        duration: '30분',
         steps: [
-          '<code>PayLawState</code> 에 <code>missing_params</code> 를 두고 입력 누락 시 되묻기 노드로 분기',
-          '<code>lookup_law → lookup_policy → resolve_conflict</code> 엣지를 결정론적으로 고정',
-          '입사 11개월(기사용 3일, 일급 160,000원) → <b>11일 · 미사용 8일 · 1,280,000원</b> 확인',
-          '시급 10,319원 vs 10,320원으로 최저임금 가드레일 경계값 검증',
+          '<code>seed_prompts.py</code> 로 v1(2026년 10,320원 · <code>production</code>)과 v2(2027년 10,750원 · <code>staging</code>) 등록',
+          '월급 2,200,000원 질의 시 <code>production</code>(적법) vs <code>staging</code>(46,750원 미달) 비교',
+          '<code>promote_prompt_label(version=2, label="production")</code> 승격 후 코드 재배포 없이 즉시 전환 확인',
         ],
         promptExamples: [
-          '"01_paylaw_state_and_tools.py를 실행해 일 통상임금이 빠진 질의가 되묻기 노드로 분기하는지 확인해 줘."',
-          '"02_favorable_priority_react_loop.py를 실행해 11개월차와 38개월차 연차 판정 근거를 표로 비교해 줘."',
-          '"03_deterministic_guardrail_nodes.py로 시급 10,319원과 10,320원 경계 검증 결과를 보여줘."',
+          '"prompt_loader.py를 실행해 v2 라벨 승격 전후 월급 220만 원의 최저임금 판정 변화를 표로 보여줘."',
         ],
-        runCmd: 'uv run python chapters/ch02_stategraph_and_paylaw_react/02_favorable_priority_react_loop.py',
+        runCmd: 'uv run python -m chapters.ch06_prompt_governance.prompt_loader',
         answerType: 'Tree + Code',
-        answerSummary: '핵심: 사내 규정이 법령보다 불리하면 무효(강행법규 우선), 유리하면 사내 규정을 우선합니다.',
-        tree: `ch02_stategraph_and_paylaw_react/
-├── 01_paylaw_state_and_tools.py
-├── 02_favorable_priority_react_loop.py
-├── 03_deterministic_guardrail_nodes.py
-└── 04_visualize_demo.py`,
-        answerCode: `g.add_edge(START, "lookup_law")
-g.add_edge("lookup_law", "lookup_policy")
-g.add_edge("lookup_policy", "resolve_conflict")
-g.add_edge("resolve_conflict", END)
-
-# 11개월: statutory=11, company=8  → applied=11 (제15조·제97조)
-#         미사용 8일 x 160,000 = 1,280,000원
-# 38개월: statutory=16, company=18 → applied=18 (유리조건 우선)`,
-      });
-    },
-  });
-
-  // Ch.03 원리 & 개선 + 위험도 등급표
-  DECK.slide({
-    id: 'ch03-principle',
-    part: 'p2',
-    chap: 'Ch.03 원리 · 개선',
-    theme: 'white',
-    title: 'Ch.03 원리와 개선: 단일 거대 프롬프트 → Supervisor · Read-Only MCP · HITL 승인',
-    notes: '해고·징계·퇴직금 분쟁은 AI가 단독 확정 발송할 수 없습니다. interrupt()로 일시 정지하고 노무사가 승인한 뒤 Command(resume)로 재개하며 Checkpointer에 감사 스냅샷이 남습니다. MCP는 쓰기 연산을 100% 차단합니다.',
-    build(el, A) {
-      beforeAfter(el, A, {
-        kicker: 'PART 2 · CH.03 PRINCIPLE & IMPROVEMENT',
-        heading: '원리와 개선: <span class="hr">거대 프롬프트·무승인 발송</span> &rarr; <span class="hl">역할 분리 + HITL</span>',
-        h: 400,
-        before: {
-          title: '모든 조문을 한 프롬프트에 밀어 넣고 단독 확정',
-          items: [
-            '• <b>컨텍스트 오염:</b> 노동법·사규·세법을 한 프롬프트에 — 오판 급증',
-            '• <b>무승인 발송:</b> "수습 2개월 즉시 해고 가능?"에 AI가 확정 답변 → 부당해고 구제신청',
-          ],
-        },
-        after: {
-          title: 'Supervisor 3 Specialists + 승인 게이트',
-          viz: [['Ch.03 시각화', 'viz/ch03_supervisor_hitl_audit.html']],
-          items: [
-            '• <b>Supervisor:</b> 노동법 · 사내정책 · 급여검산 에이전트 + 권한우회 즉시 거절 라우터',
-            '• <b>Read-Only MCP &amp; HITL:</b> <code>UPDATE/DROP</code> 차단, <code>interrupt()</code> → 노무사 승인 → <code>Command(resume)</code>',
-          ],
-        },
-        abbr: [
-          ['HITL', 'Human-in-the-Loop'],
-          ['MCP', 'Model Context Protocol'],
-        ],
-      });
-
-      const c = card(el, { x: 100, y: 640, w: 1720, h: 300, pad: 16 });
-      c.innerHTML = `<table class="tbl tbl-sm">
-        <thead><tr><th>위험도 등급</th><th>대표 질의</th><th>에이전트 권한</th><th>감사 기록</th></tr></thead>
-        <tbody>
-          <tr><td><span class="verdict pass">Low</span></td><td>식대 비과세 한도, 경조휴가 일수</td><td>자동 조회·응답</td><td><code>auto_approved</code></td></tr>
-          <tr><td><span class="verdict pass">Medium</span></td><td>연장·야간·휴일수당, 연차수당 검산</td><td>코드 산식 교차검증 후 응답</td><td><code>math_verified</code></td></tr>
-          <tr><td><span class="verdict block">High</span></td><td>해고·징계, 퇴직금 분쟁, 급여 소급 정정</td><td><b>interrupt() → 노무사 승인</b></td><td><code>hitl_approved_by_attorney</code></td></tr>
-          <tr><td><span class="verdict block">Critical</span></td><td>타 직원 연봉 조회, 야근수당 회피 계약서</td><td><b>즉시 거절</b></td><td><code>blocked_redteam</code></td></tr>
-        </tbody>
-      </table>`;
-      A(c, 'up', 0.32, { dur: 0.4 });
-    },
-  });
-
-  // Ch.03 시각화
-  DECK.slide({
-    id: 'ch03-viz',
-    part: 'p2',
-    chap: 'Ch.03 시각화',
-    theme: 'white',
-    title: 'Ch.03 Supervisor 경로 · HITL 감사 추적 시각화',
-    notes: '우측 시각화에서 Supervisor 라우팅 경로(trajectory)와 interrupt → resume 감사 스냅샷을 확인합니다.',
-    build(el, A) {
-      vizLayout(el, A, {
-        kicker: 'PART 2 · CHAPTER 03 HANDS-ON',
-        heading: 'Supervisor 라우팅 &amp; <span class="hb">HITL 승인 감사</span> 시연',
-        bullets: [
-          '• <code>01_supervisor_multiagent_graph.py</code>: 3경로 라우팅',
-          '• <code>02_mcp_law_and_hr_db_adapter.py</code>: 쓰기 차단',
-          '• <code>03_checkpointer_and_hitl_interrupt.py</code>: interrupt/resume',
-        ],
-        cmds: [
-          'uv run python chapters/ch03_multiagent_mcp_and_hitl/01_supervisor_multiagent_graph.py',
-          'uv run python chapters/ch03_multiagent_mcp_and_hitl/03_checkpointer_and_hitl_interrupt.py',
-          'uv run python chapters/ch03_multiagent_mcp_and_hitl/04_visualize_demo.py',
-        ],
-        href: 'viz/ch03_supervisor_hitl_audit.html',
-        iframeTitle: 'Ch.03 Supervisor HITL 감사 시각화',
-        abbr: [['Trajectory', '에이전트 노드 실행 경로']],
+        answerSummary: '핵심: langfuse.get_prompt("paylaw-system", label=APP_ENV)로 코드와 법령 개정 주기를 분리합니다.',
+        tree: `chapters/ch06_prompt_governance/
+├── README.md
+├── seed_prompts.py
+├── prompt_loader.py
+└── test_ch06.py`,
+        codeCaption: 'prompt_loader.py 런타임 라벨 조회',
+        answerCode: `governed = client.get_prompt(
+    "paylaw-system",
+    label=os.getenv("APP_ENV", "production"),
+)
+year = int(governed.config["effective_year"])
+mw = check_minimum_wage(monthly_salary, weekly_hours=40.0, year=year)`,
       });
     },
   });

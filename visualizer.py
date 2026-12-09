@@ -1,4 +1,4 @@
-"""Shared Rich CLI & Interactive HTML (Mermaid / KPI / Table) Visualizer for PayLaw-Guard (Ch.01 ~ Ch.10)."""
+"""Shared Rich CLI & Interactive HTML (Mermaid / KPI / Table) Visualizer for PayLaw-Guard Book (Ch.01 ~ Ch.12)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,9 @@ import html
 from pathlib import Path
 from typing import Any, Sequence
 
-import config
+ROOT_DIR = Path(__file__).resolve().parent
+DATA_VIZ_DIR = ROOT_DIR / "data" / "viz"
+DOCS_VIZ_DIR = ROOT_DIR / "docs" / "viz"
 
 try:
     from rich.console import Console
@@ -21,10 +23,10 @@ except ImportError:  # pragma: no cover
 
 
 def ensure_viz_dirs() -> tuple[Path, Path]:
-    """Ensure both datas/viz and docs/viz exist and return (datas_viz, docs_viz)."""
-    config.VIZ_DIR.mkdir(parents=True, exist_ok=True)
-    config.DOCS_VIZ_DIR.mkdir(parents=True, exist_ok=True)
-    return config.VIZ_DIR, config.DOCS_VIZ_DIR
+    """Ensure both data/viz and docs/viz exist and return (data_viz, docs_viz)."""
+    DATA_VIZ_DIR.mkdir(parents=True, exist_ok=True)
+    DOCS_VIZ_DIR.mkdir(parents=True, exist_ok=True)
+    return DATA_VIZ_DIR, DOCS_VIZ_DIR
 
 
 def render_cli_table(title: str, columns: Sequence[str], rows: Sequence[Sequence[Any]]) -> None:
@@ -52,9 +54,9 @@ def render_cli_panel(title: str, body: str, style: str = "green") -> None:
 
 
 def save_html_card(filename: str, title: str, body_html: str, subtitle: str = "") -> Path:
-    """Write a self-contained styled educational HTML report to datas/viz/ and mirror to docs/viz/."""
-    datas_viz, docs_viz = ensure_viz_dirs()
-    out_path = datas_viz / filename
+    """Write a self-contained styled educational HTML report to data/viz/ and mirror to docs/viz/."""
+    data_viz, docs_viz = ensure_viz_dirs()
+    out_path = data_viz / filename
     mirror_path = docs_viz / filename
     sub_html = f'<p class="subtitle">{html.escape(subtitle)}</p>' if subtitle else ""
     doc = f"""<!DOCTYPE html>
@@ -62,6 +64,7 @@ def save_html_card(filename: str, title: str, body_html: str, subtitle: str = ""
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>{html.escape(title)}</title>
   <style>
     * {{ box-sizing: border-box; }}

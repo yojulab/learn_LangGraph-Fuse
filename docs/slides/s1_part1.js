@@ -1,99 +1,167 @@
 (function () {
-  const { title, card, abbr, beforeAfter, cmdWin, buildLabSlide } = UI;
+  const { beforeAfter, cmdWin, buildLabSlide } = UI;
 
-  // Ch.01 원리 & 개선
+  // Ch.01 원리 & 실습
   DECK.slide({
     id: 'ch01-principle',
     part: 'p1',
-    chap: 'Ch.01 원리 · 개선',
+    chap: 'Ch.01 LangChain 코어',
     theme: 'white',
-    title: 'Ch.01 원리와 개선: LLM 암산 → RunnableLambda 산식 분리 + 공급자 추상화',
-    notes: '급여 곱셈을 LLM 토큰 생성에 맡기면 자리올림 환각이 발생합니다. 계산은 파이썬 RunnableLambda가 1원 단위로, 해석은 LLM이 구조화 JSON으로 분리합니다. 민감 급여 데이터는 .env.local 한 줄로 사내 vLLM으로 교체합니다.',
+    title: 'Ch.01 모델 추상화, RunnableLambda 산식 분리, json_schema 구조화 출력',
+    notes: '급여 곱셈은 순수 Python 산식 엔진(RunnableLambda)이 1원 단위로 수행하고, LLM은 PayrollAuditReport(json_schema)로 해설만 작성합니다.',
     build(el, A) {
       beforeAfter(el, A, {
-        kicker: 'PART 1 · CH.01 PRINCIPLE & IMPROVEMENT',
-        heading: '원리와 개선: <span class="hr">LLM 암산·단일 벤더</span> &rarr; <span class="hl">코드 산식 + 추상화</span>',
+        kicker: 'PART 1 · CH.01 LANGCHAIN CORE',
+        heading: 'Ch.01: <span class="hr">LLM 암산·단일 벤더</span> &rarr; <span class="hl">RunnableLambda + init_chat_model</span>',
         h: 440,
         before: {
-          title: '"20,000원 × 1.5 × 18시간…"을 LLM에 맡긴다',
+          title: '프롬프트로 수당 곱셈과 자유 텍스트 응답 요청',
           items: [
-            '• <b>확률적 산수:</b> 토큰 생성은 곱셈기가 아니라 자리올림 환각의 온상 — 단 10원 오차도 임금체불 분쟁',
-            '• <b>벤더 종속:</b> 급여 원장을 외부 상용 API로 보내는 순간 보안 심사 탈락',
+            '• <b>자리올림 환각:</b> 연장 1.5배·휴일 8h 초과 2.0배 복합 수식에서 단 10원 오차도 임금체불 분쟁',
+            '• <b>컨텍스트 폭주:</b> 멀티턴 상담 이력이 누적되며 토큰 한도 초과 및 벤더 종속 발생',
           ],
         },
         after: {
-          title: '계산은 코드가 · 해석은 LLM이',
-          viz: [['Ch.01 시각화', 'viz/ch01_langchain_paylaw_foundation.html']],
+          title: 'Tool-First 파이프(|) + trim_messages(1500)',
+          viz: [['Ch.01 시각화', 'viz/ch01_langchain_core.html']],
           items: [
-            '• <b>RunnableLambda 파이프:</b> <code>mask_pii | calculate_overtime_pay | Pydantic</code> → 연장 18h·야간 4h(60%) = <code>588,000원</code>',
-            '• <b>BaseAIProvider:</b> <code>.env.local</code> 한 줄로 <code>vllm</code>/<code>gateway</code>/<code>openai</code>/<code>offline</code> 교체',
+            '• <b>산식·해설 분리:</b> <code>RunnableLambda(calc_overtime_pay) | with_structured_output(PayrollAuditReport, method="json_schema")</code>',
+            '• <b>공급자 전환 &amp; 메모리:</b> <code>init_chat_model</code>(OpenAI/Anthropic/vLLM) + <code>trim_messages(max_tokens=1500)</code>',
           ],
         },
-        abbr: [
-          ['PII', 'Personally Identifiable Information'],
-          ['vLLM', 'Virtual Large Language Model'],
-          ['LCEL', 'LangChain Expression Language'],
-        ],
+        abbr: [['LCEL', 'LangChain Expression Language'], ['PII', 'Personally Identifiable Information']],
       });
-
       cmdWin(el, A, {
-        y: 680, h: 255, title: 'Ch.01 실행 & 검증 명령어',
+        y: 680, h: 245, title: 'Ch.01 실행 & pytest 검증 (10건 급여 100% 일치)',
         lines: [
-          ['uv run python chapters/ch01_mental_model_and_langchain_core/01_agent_mental_model_and_models.py', '3대 요소 · 구조화 출력'],
-          ['uv run python chapters/ch01_mental_model_and_langchain_core/03_runnable_overtime_calculator.py', 'batch() 4명 검산'],
-          ['uv run python chapters/ch01_mental_model_and_langchain_core/04_visualize_demo.py', '→ datas/viz · docs/viz HTML 생성'],
+          ['uv run python -m chapters.ch01_langchain_core.chain_payroll', '수당 검산 CLI & HTML 생성'],
+          ['uv run pytest chapters/ch01_langchain_core/test_ch01.py -v', '급여 10건 스키마·금액 100% 일치'],
         ],
       });
     },
   });
 
-  // Ch.01 실습 + 모범답안 토글
   DECK.slide({
     id: 'ch01-lab',
     part: 'p1',
     chap: 'Ch.01 실습',
     theme: 'paper',
-    title: 'Ch.01 실습: RunnableLambda 수당 검산 파이프라인',
-    notes: 'A 키를 누르면 모범 답안(파일 구조 + 핵심 코드)과 해결용 프롬프트가 열립니다. 연장 18시간·야간 4시간(사내 60%) 합계가 588,000원으로 일치하는지 확인합니다.',
+    title: 'Ch.01 실습: PayrollAuditReport 파이프 체인 구현',
+    notes: 'A 키를 누르면 모범 답안(파일 트리 + 핵심 코드)이 토글됩니다.',
     build(el, A) {
       buildLabSlide(el, A, {
         id: 'lab-ch01',
         kicker: 'PART 1 · CHAPTER 01 HANDS-ON',
-        heading: '실습 미션: <span class="hb">RunnableLambda</span> 로 수당 1원 단위 검산',
-        missionTitle: '연장·야간 수당 검산 체인 만들기',
-        duration: '40분',
+        heading: '실습: <span class="hb">RunnableLambda</span> + <span class="hl">json_schema</span> 체인',
+        missionTitle: '급여 10건 1원 단위 일치 체인 완성하기',
+        duration: '35분',
         steps: [
-          '<code>.env.local</code> 에서 <code>AI_PROVIDER=offline</code> 설정 (키 없이 실행, 코드 수정 0줄)',
-          '<code>mask_pii | calculate_overtime_pay | PayrollVerificationReport</code> 파이프 체인 구성',
-          '시급 20,000원 · 연장 18h · 야간 4h(사내 60%) → <b>588,000원</b> 확인',
-          '<code>chain.batch()</code> 로 임직원 4명 일괄 검산, 주 52시간 초과자는 <code>WARN</code> 확인',
+          '<code>init_chat_model</code> 로 OpenAI / Anthropic / 사내 <code>vLLM</code> 전환 팩토리 작성',
+          '<code>RunnableLambda(calc_overtime_pay)</code> 와 <code>PayrollAuditReport(method="json_schema")</code> 연결',
+          '<code>RunnableWithMessageHistory</code> + <code>trim_messages(max_tokens=1500)</code> 멀티턴 제한 검증',
         ],
         promptExamples: [
-          '"01_agent_mental_model_and_models.py를 실행해 vLLM 설정과 법령 추론 모델이 같은 인터페이스로 구조화 JSON을 반환하는지 확인해 줘."',
-          '"02_messages_and_policy_prompts.py에서 SystemMessage와 ToolMessage 격리가 프롬프트 인젝션을 어떻게 막는지 보여줘."',
-          '"03_runnable_overtime_calculator.py를 실행해 연장 18h·야간 4h 수당 검산 결과를 표로 요약해 줘."',
+          '"chain_payroll.py를 실행해 연장·야간·휴일 3건의 구조화 리포트를 출력해 줘."',
+          '"test_ch01.py로 급여 입력 10건이 산식 엔진과 1원 단위까지 일치하는지 테스트해 줘."',
         ],
-        runCmd: 'uv run python chapters/ch01_mental_model_and_langchain_core/03_runnable_overtime_calculator.py',
+        runCmd: 'uv run pytest chapters/ch01_langchain_core/test_ch01.py -v',
         answerType: 'Tree + Code',
-        answerSummary: '핵심: 곱셈은 파이썬이, LLM은 계산된 숫자와 조문(ToolMessage)을 읽어 해설만 작성합니다.',
-        tree: `ch01_mental_model_and_langchain_core/
+        answerSummary: '핵심: 계산은 shared/payroll_engine.py가 확정하고 LLM은 JSON 스키마 해설만 생성합니다.',
+        tree: `chapters/ch01_langchain_core/
 ├── README.md
-├── 01_agent_mental_model_and_models.py
-├── 02_messages_and_policy_prompts.py
-├── 03_runnable_overtime_calculator.py
-└── 04_visualize_demo.py`,
-        codeCaption: '핵심 구현 / 실행 결과',
-        answerCode: `def build_payroll_verification_chain():
-    return (
-        RunnableLambda(_preprocess_and_mask)            # PII 마스킹
-        | RunnableLambda(_compute_deterministic_allowances)  # 1원 단위 산식
-        | RunnableLambda(_to_structured_report)         # Pydantic JSON
+├── chain_payroll.py
+└── test_ch01.py`,
+        codeCaption: 'chain_payroll.py 핵심 파이프',
+        answerCode: `def build_payroll_audit_chain(provider: str = "openai"):
+    chat_model = build_model_factory(provider=provider)
+    structured_llm = chat_model.with_structured_output(
+        PayrollAuditReport, method="json_schema"
     )
+    return (
+        RunnableLambda(_prepare_payroll_payload)
+        | RunnableLambda(_to_structured_prompt)
+        | structured_llm
+    )`,
+      });
+    },
+  });
 
-reports = build_payroll_verification_chain().batch(employees)
+  // Ch.02 원리 & 실습
+  DECK.slide({
+    id: 'ch02-principle',
+    part: 'p1',
+    chap: 'Ch.02 단일 StateGraph',
+    theme: 'white',
+    title: 'Ch.02 StateGraph Tool-First, PostgresSaver, 100만 원 HITL interrupt()',
+    notes: '100만 원 이상 고액 급여 정정은 에이전트가 자동 확정하지 않고 interrupt()로 정지해 HR 담당자의 Command(resume=...) 승인을 받습니다.',
+    build(el, A) {
+      beforeAfter(el, A, {
+        kicker: 'PART 1 · CH.02 LANGGRAPH SINGLE AGENT',
+        heading: 'Ch.02: <span class="hr">무제약 자율 실행</span> &rarr; <span class="hl">Tool-First + HITL interrupt()</span>',
+        h: 440,
+        before: {
+          title: '자율 루프에 도구 선택과 고액 정산까지 일임',
+          items: [
+            '• <b>과도한 자율성:</b> 100만 원 초과 소급 정산을 사람 확인 없이 확정 안내',
+            '• <b>휘발성 메모리:</b> 컨테이너 재시작 시 승인 대기 상태 유실',
+          ],
+        },
+        after: {
+          title: 'parse → tool → hitl_gate → explain → mask',
+          viz: [['Ch.02 시각화', 'viz/ch02_langgraph_single.html']],
+          items: [
+            '• <b>체크포인터 영속화:</b> <code>PostgresSaver</code>(로컬 테스트 <code>InMemorySaver</code> 자동 폴백) + <code>thread_id</code>',
+            '• <b>HITL 정지/재개:</b> 정정액 ≥ 100만 원 시 <code>interrupt()</code> 정지 → <code>Command(resume=...)</code> 재개',
+          ],
+        },
+        abbr: [['HITL', 'Human-in-the-Loop'], ['DB', 'Database']],
+      });
+      cmdWin(el, A, {
+        y: 680, h: 245, title: 'Ch.02 실행 & HITL 재개 테스트',
+        lines: [
+          ['uv run python -m chapters.ch02_langgraph_single.graph_tool_first', '일반 vs 100만 원 초과 HITL 실행'],
+          ['uv run pytest chapters/ch02_langgraph_single/test_ch02.py -v', '멀티턴 & Command(resume) 검증'],
+        ],
+      });
+    },
+  });
 
-# 시급 20,000 · 연장 18h(1.5x) = 540,000
-#            · 야간  4h(0.6x) =  48,000  → 합계 588,000원`,
+  // Ch.03 원리 & 실습
+  DECK.slide({
+    id: 'ch03-principle',
+    part: 'p1',
+    chap: 'Ch.03 멀티 에이전트',
+    theme: 'paper',
+    title: 'Ch.03 Router-Specialist Subgraphs + PolicyValidator 유리조건 우선 교정',
+    notes: '사내 취업규칙 제14조(연장 1.2배)처럼 법정 기준(1.5배)보다 불리한 조항을 PolicyValidator가 감지해 재생성 루프(retry_count < 2)로 교정합니다.',
+    build(el, A) {
+      beforeAfter(el, A, {
+        kicker: 'PART 1 · CH.03 MULTI-AGENT & VALIDATOR',
+        heading: 'Ch.03: <span class="hr">사규 위법 조항 그대로 인용</span> &rarr; <span class="hl">PolicyValidator 교정 루프</span>',
+        h: 440,
+        before: {
+          title: '사내 취업규칙 RAG 결과를 무검증 반환',
+          items: [
+            '• <b>강행법규 위반:</b> 취업규칙 제14조(연장 120%)나 제19조(신입 연차 5일 제한)를 그대로 직원에게 안내',
+            '• <b>책임 혼재:</b> 법령·사규·급여 로직이 한 프롬프트에 뒤섞여 디버깅 불가',
+          ],
+        },
+        after: {
+          title: '3대 전문가 서브그래프 + PolicyValidator',
+          viz: [['Ch.03 시각화', 'viz/ch03_multi_agent.html']],
+          items: [
+            '• <b>Command 라우팅:</b> <code>router_node</code> → <code>labor_law</code> / <code>policy</code> / <code>payroll</code> 서브그래프',
+            '• <b>유리조건 우선 검증:</b> 법정 기준 미달 시 <code>retry_count &lt; 2</code> 교정 재생성, 초과 시 HR 에스컬레이션',
+          ],
+        },
+        abbr: [['RAG', 'Retrieval-Augmented Generation']],
+      });
+      cmdWin(el, A, {
+        y: 680, h: 245, title: 'Ch.03 실행 & 충돌 교정 테스트',
+        lines: [
+          ['uv run python -m chapters.ch03_multi_agent.supervisor_graph', '불리/유리 충돌 3종 시나리오 실행'],
+          ['uv run pytest chapters/ch03_multi_agent/test_ch03.py -v', '법정 기준 교정 및 HR 이관 검증'],
+        ],
       });
     },
   });

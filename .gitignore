@@ -1,28 +1,20 @@
-# Python & Packaging
 __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
-.eggs/
-dist/
-build/
-
-# Virtual Environments & Local Secrets
-.env
-.env.local
-dockers/.env
 .venv/
 venv/
-
-# Test & Lint Caches
+.env
+.env.local
 .pytest_cache/
 .ruff_cache/
-.mypy_cache/
 .coverage
-
-# Local DBs & OS
+htmlcov/
+dist/
+build/
 *.db
 *.sqlite
 *.sqlite3
-*.log
+data/.runtime/
+infra/.data/
 .DS_Store

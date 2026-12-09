@@ -1,1 +1,1 @@
-"""PayLaw-Guard Chapter Modules (Ch.01 ~ Ch.10)."""
+"""PayLaw-Guard 12 Chapters Package."""

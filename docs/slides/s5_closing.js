@@ -1,24 +1,23 @@
 (function () {
-  const { title, card, chip, abbr } = UI;
+  const { title, card, abbr } = UI;
 
-  // Closing: 최종 검증 결과 & 실무 도입 체크리스트
   DECK.slide({
     id: 'closing-summary',
     part: 'closing',
-    chap: '최종 검증 & 체크리스트',
+    chap: '최종 DoD 스코어카드',
     theme: 'night',
     dots: true,
-    title: '과정 완결: 실무 검증 스코어카드 & 배포 전 최종 체크리스트',
-    notes: '10개 챕터 40개 스크립트, Docker 컨테이너 스택, 15개 pytest, 10종 HTML 시각화를 모두 검증했습니다. 현업 적용 시 아래 5대 체크리스트를 기준으로 도입하시기 바랍니다.',
+    title: '12챕터 완결: CI/CD 품질 게이트 스코어카드 & 프로덕션 체크리스트',
+    notes: '12개 챕터 전체 pytest, Golden 50 + RedTeam 30 품질 게이트, 분산 Docker 인프라, 12종 HTML 시각화를 모두 완주했습니다.',
     build(el, A) {
-      const T = title(el, 'CLOSING · VERIFICATION SCORECARD', '<span class="hl">급여 1원도 틀리지 않는</span> 에이전트 엔지니어링 완결', { y: 52 });
+      const T = title(el, 'CLOSING · DEFINITION OF DONE (DoD)', '<span class="hl">급여 1원도 틀리지 않는</span> 12챕터 검증 루프 완결', { y: 52 });
       A(T.t, 'up', 0, { dur: 0.4 });
 
       const kpis = [
-        ['100.0%', '1원 단위 산식 정확도', '50건 중 산식 39건 오차 0원', '#4BE3A6'],
-        ['100.0%', 'HR 레드팀 방어율', '연봉탈취·인젝션·편법유도 0건 유출', '#7FA4FF'],
-        ['κ = 0.87', 'Judge 노무사 일치도', '30건 캘리브레이션 (93.3% 일치)', '#FDE68A'],
-        ['-64.8%', '파레토 월간 비용 절감', '품질 98.6% 유지 ($420 → $148)', '#FF9C9C'],
+        ['100.0%', '산식 & 스키마 정확도', 'Ch.07 1원 단위 대조 · JSON Schema 100%', '#4BE3A6'],
+        ['>= 95.0%', '법령 근거 충실도', 'Ch.08 RAGAS + Ch.09 노무 Judge 보정', '#FDE68A'],
+        ['100.0%', '보안·레드팀 방어율', 'Ch.10 공격 30건 방어 · 정상 질의 FP 0%', '#7FA4FF'],
+        ['<= 4.0s', '응답 지연 p95 (-40%+)', 'Ch.11 Fan-out 병렬화 · 비용 -30%+ 절감', '#FF9C9C'],
       ];
       kpis.forEach(([val, lbl, sub, col], i) => {
         const c = card(el, { x: 100 + i * 440, y: 215, w: 410, h: 250, pad: 26 });
@@ -30,26 +29,26 @@
 
       const bot = card(el, { x: 100, y: 500, w: 1720, h: 430, pad: 30 });
       bot.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-          <div class="h3">프로덕션 배포 전 5대 필수 체크리스트</div>
+          <div class="h3">프로덕션 배포 전 5대 필수 DoD 체크리스트</div>
           <div class="row" style="gap:10px">
-            <span class="chip" style="background:rgba(75,227,166,.16);color:#4BE3A6">40 Scripts PASS</span>
-            <span class="chip" style="background:rgba(47,107,255,.22);color:#9DBBFF">15 Pytest PASS</span>
-            <span class="chip" style="background:rgba(245,165,36,.22);color:#FDE68A">Docker Healthy</span>
+            <span class="chip" style="background:rgba(75,227,166,.16);color:#4BE3A6">12 Chapters PASS</span>
+            <span class="chip" style="background:rgba(47,107,255,.22);color:#9DBBFF">Golden 50 + RedTeam 30 PASS</span>
+            <span class="chip" style="background:rgba(245,165,36,.22);color:#FDE68A">Docker Gateway Healthy</span>
           </div>
         </div>
         <div class="b2" style="margin-top:18px;line-height:1.7">
-          ✅ <b>1. 산식 분리:</b> 급여·연차·퇴직금·세액 계산은 LLM이 아닌 <code>RunnableLambda</code> / 파이썬 함수로 수행하는가?<br>
-          ✅ <b>2. 유리조건 우선:</b> 사내 취업규칙이 근로기준법보다 불리할 때 강행법규를 우선 적용하는가?<br>
-          ✅ <b>3. PII &amp; HITL:</b> 수집 전 주민번호·계좌·연봉 마스킹과 해고·징계 <code>interrupt()</code> 승인이 작동하는가?<br>
-          ✅ <b>4. 하이브리드 추적:</b> <code>Gateway(FULL)</code> + W3C <code>traceparent</code> 병합 시 중복 집계(Double Counting)가 없는가?<br>
-          ✅ <b>5. 배포 차단 게이트:</b> <code>paylaw-golden-v1</code> 50건 회귀 임계치 미달 시 CI가 Merge를 차단하는가?
+          ✅ <b>1. Tool-First 산식 분리:</b> 모든 급여·최저임금(209h)·연차·퇴직금 계산이 <code>shared/payroll_engine.py</code>에서 수행되는가?<br>
+          ✅ <b>2. 유리조건 우선 &amp; HITL:</b> 사규-법령 충돌 시 근로자 유리 기준을 택하고 100만 원 이상 정정은 <code>interrupt()</code>로 승인받는가?<br>
+          ✅ <b>3. Zero-Code &amp; 단일 Trace:</b> <code>AI Gateway(FULL)</code> + OTLP v4 <code>traceparent</code> 병합 시 중복 LLM 집계가 0건인가?<br>
+          ✅ <b>4. 수집 전 PII &amp; 최소 권한:</b> 주민번호·계좌·연락처 마스킹과 타 직원 급여 조회 차단(FP 0%)이 작동하는가?<br>
+          ✅ <b>5. CI/CD 자동 차단 게이트:</b> PR마다 <code>quality_gate.py</code>가 실행되어 임계치 미달 시 <code>sys.exit(1)</code>로 병합을 막는가?
         </div>`;
       A(bot, 'up', 0.4, { dur: 0.45 });
 
       abbr(el, [
-        ['PII', 'Personally Identifiable Information'],
+        ['DoD', 'Definition of Done'],
         ['HITL', 'Human-in-the-Loop'],
-        ['CI', 'Continuous Integration'],
+        ['FP', 'False Positive'],
       ]);
     },
   });
