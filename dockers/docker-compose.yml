@@ -138,7 +138,7 @@ services:
   langfuse-ai-gateway:
     build:
       context: ..
-      dockerfile: infra/Dockerfile.app
+      dockerfile: dockers/Dockerfile.app
       args:
         BASE_IMAGE: ${APP_BASE_IMAGE:-python:3.12-slim}
     profiles: ["local", "v4", "all"]

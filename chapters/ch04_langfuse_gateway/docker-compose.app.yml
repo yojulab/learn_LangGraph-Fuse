@@ -4,7 +4,7 @@ services:
   paylaw-zero-code-app:
     build:
       context: ../..
-      dockerfile: infra/Dockerfile.app
+      dockerfile: dockers/Dockerfile.app
       args:
         BASE_IMAGE: ${APP_BASE_IMAGE:-python:3.12-slim}
     environment:

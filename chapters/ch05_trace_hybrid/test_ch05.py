@@ -7,7 +7,7 @@ from pathlib import Path
 
 from chapters.ch05_trace_hybrid.hybrid_tracing import run_hybrid_traced_payroll_flow
 from chapters.ch05_trace_hybrid.waterfall_analyzer import build_waterfall_rows
-from infra.gateway_service import _RECENT_TRACES
+from dockers.gateway_service import _RECENT_TRACES
 
 
 def test_ch05_no_duplicate_langfuse_openai_wrapper_imported() -> None:

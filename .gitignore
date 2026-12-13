@@ -16,5 +16,5 @@ build/
 *.sqlite
 *.sqlite3
 data/.runtime/
-infra/.data/
+dockers/.data/
 .DS_Store

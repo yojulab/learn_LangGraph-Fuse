@@ -53,7 +53,7 @@ py-modules = ["visualizer"]
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["shared*", "chapters*", "infra*"]
+include = ["shared*", "chapters*", "dockers*"]
 
 [tool.ruff]
 line-length = 100

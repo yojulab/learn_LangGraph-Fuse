@@ -1,4 +1,4 @@
-# PayLaw-Guard 분산 인프라 가이드 (`infra/`)
+# PayLaw-Guard 분산 인프라 가이드 (`dockers/`)
 
 > **핵심 원칙:** 비즈니스 인사·급여 DB(`hr_app_db`)와 관측 메타데이터 DB(`langfuse_db`)를 물리적으로 분리하고, 모든 에이전트 컨테이너는 기본적으로 `OPENAI_BASE_URL=http://localhost:8080/openai/v1`을 통해 중앙 **Langfuse AI Gateway (`FULL` 모드)** 를 경유합니다.
 
@@ -22,7 +22,7 @@ Langfuse AI Gateway는 초기 조직 보안 기본값으로 메타데이터만 �
 1. **사전 PII 마스킹 필수:** 게이트웨이 또는 앱 입력 가드레일(`shared/pii_masker.py`)에서 주민등록번호, 계좌번호, 전화번호, 이메일을 마스킹한 뒤 전송합니다.
 2. **조직 설정에서 `FULL` 모드 활성화:**
    - Langfuse UI (`http://localhost:3000`) 접속 → **Organization Settings → AI Gateway → Data Collection Mode**를 **`FULL`** 로 전환합니다.
-   - 로컬 `infra/gateway_service.py`는 PII 마스킹이 적용된 메시지와 응답을 `collection_mode: "FULL"` 메타데이터와 함께 Langfuse Ingestion v4 API로 즉시 적재합니다.
+   - 로컬 `dockers/gateway_service.py`는 PII 마스킹이 적용된 메시지와 응답을 `collection_mode: "FULL"` 메타데이터와 함께 Langfuse Ingestion v4 API로 즉시 적재합니다.
 3. **고정 시크릿 유지:** `NEXTAUTH_SECRET`, `SALT`, `ENCRYPTION_KEY`(64자 hex)를 재배포 시 절대 변경하지 않도록 `.env`에 영구 고정합니다.
 
 ---
@@ -31,10 +31,10 @@ Langfuse AI Gateway는 초기 조직 보안 기본값으로 메타데이터만 �
 
 ```bash
 # 1) 로컬 실습 프로파일 기동 (PostgreSQL + Langfuse + AI Gateway)
-docker compose -f infra/docker-compose.yml --profile local up -d --build
+docker compose -f dockers/docker-compose.yml --profile local up -d --build
 
 # 2) 분산 Langfuse v4 풀스택 기동 (ClickHouse + Redis + MinIO + Web/Worker + Nginx 600s)
-docker compose -f infra/docker-compose.yml --profile v4 up -d --build
+docker compose -f dockers/docker-compose.yml --profile v4 up -d --build
 
 # 3) 헬스체크 확인
 curl -s http://localhost:3000/api/public/health

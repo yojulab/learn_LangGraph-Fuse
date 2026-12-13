@@ -13,7 +13,7 @@ from chapters.ch04_langfuse_gateway.gateway_client import (
     build_gateway_headers,
     invoke_paylaw_gateway,
 )
-from infra.gateway_service import _RECENT_TRACES
+from dockers.gateway_service import _RECENT_TRACES
 
 
 def test_ch04_gateway_client_does_not_import_langfuse_sdk() -> None:

@@ -134,7 +134,7 @@ def _build_inprocess_gateway_http_client() -> httpx.Client:
     """로컬 게이트웨이 컨테이너 미기동 상태에서도 동일 FastAPI AI Gateway를 경유하도록 동기 브리지를 구성한다."""
     from fastapi.testclient import TestClient
 
-    from infra.gateway_service import app as gateway_app
+    from dockers.gateway_service import app as gateway_app
 
     tc = TestClient(gateway_app)
 

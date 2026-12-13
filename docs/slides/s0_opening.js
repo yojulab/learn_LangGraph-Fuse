@@ -42,7 +42,7 @@
 
       const w = win(el, { x: 110, y: 635, w: 1700, h: 280, dark: true, title: 'quickstart.sh — 오프라인 결정론적 모델 내장 · 즉시 검증 가능' });
       w.body.innerHTML = `<div class="term"><span class="p">$</span>git clone ${REPO_URL}.git && cd learn_LangGraph-Fuse && cp .env.example .env && uv sync --extra dev
-<span class="p">$</span>docker compose -f infra/docker-compose.yml --profile local up -d --build   <span class="o"># langfuse_db/hr_app_db 분리 + AI Gateway</span>
+<span class="p">$</span>docker compose -f dockers/docker-compose.yml --profile local up -d --build   <span class="o"># langfuse_db/hr_app_db 분리 + AI Gateway</span>
 <span class="p">$</span>uv run pytest -v && uv run python chapters/ch12_reliability_cicd/quality_gate.py   <span class="o"># Golden 50 + RedTeam 30 DoD PASS</span>
 <span class="o"># 웹 PPT 단축키: → / Space(다음) · ←(이전) · A(실습 모범답안) · O(전체 목차) · P(발표자 창) · Home(${PAGES_URL})</span></div>`;
       A(w.el, 'up', 0.28, { dur: 0.5 });
@@ -83,11 +83,11 @@
 
       const bot = card(el, { x: 100, y: 655, w: 1720, h: 280, pad: 28 });
       bot.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-        <div class="h3">공통 인프라 &amp; 데이터 계약: <code>infra/</code> + <code>shared/schemas.py (PayrollAuditReport)</code></div>
+        <div class="h3">공통 인프라 &amp; 데이터 계약: <code>dockers/</code> + <code>shared/schemas.py (PayrollAuditReport)</code></div>
         <a class="viz-pill" href="viz/ch12_reliability_cicd.html" target="_blank" rel="noopener noreferrer">🎨 Ch.12 품질 게이트 시각화 ↗</a>
       </div>
-      <div class="b2" style="margin-top:14px">• <b>물리 DB 분리:</b> <code>infra/postgres/init.sql</code>로 관측용 <code>langfuse_db</code>와 인사·체크포인터용 <code>hr_app_db</code> 엄격 격리<br>
-      • <b>스트리밍 게이트웨이:</b> <code>infra/nginx/gateway.conf</code> 버퍼링 해제(<code>proxy_buffering off</code>) 및 고추론 타임아웃 <code>600s</code> 보장</div>`;
+      <div class="b2" style="margin-top:14px">• <b>물리 DB 분리:</b> <code>dockers/postgres/init.sql</code>로 관측용 <code>langfuse_db</code>와 인사·체크포인터용 <code>hr_app_db</code> 엄격 격리<br>
+      • <b>스트리밍 게이트웨이:</b> <code>dockers/nginx/gateway.conf</code> 버퍼링 해제(<code>proxy_buffering off</code>) 및 고추론 타임아웃 <code>600s</code> 보장</div>`;
       A(bot, 'up', 0.42, { dur: 0.4 });
 
       abbr(el, [
