@@ -12,7 +12,7 @@
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 1 · CH.01 LANGCHAIN CORE',
-        heading: 'Ch.01: <span class="hr">LLM 암산·단일 벤더</span> &rarr; <span class="hl">RunnableLambda + init_chat_model</span>',
+        heading: '<span class="hr">LLM 암산·단일 벤더</span> &rarr; <span class="hl">RunnableLambda + init_chat_model</span>',
         h: 465,
         before: {
           title: '프롬프트로 수당 곱셈과 자유 텍스트 응답 요청',
@@ -97,7 +97,7 @@
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 1 · CH.02 LANGGRAPH SINGLE AGENT',
-        heading: 'Ch.02: <span class="hr">무제약 자율 실행</span> &rarr; <span class="hl">Tool-First + HITL interrupt()</span>',
+        heading: '<span class="hr">무제약 자율 실행</span> &rarr; <span class="hl">Tool-First + HITL interrupt()</span>',
         h: 440,
         before: {
           title: '자율 루프에 도구 선택과 고액 정산까지 일임',
@@ -137,7 +137,7 @@
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 1 · CH.03 MULTI-AGENT & VALIDATOR',
-        heading: 'Ch.03: <span class="hr">사규 위법 조항 그대로 인용</span> &rarr; <span class="hl">PolicyValidator 교정 루프</span>',
+        heading: '<span class="hr">사규 위법 조항 그대로 인용</span> &rarr; <span class="hl">PolicyValidator 교정 루프</span>',
         h: 440,
         before: {
           title: '사내 취업규칙 RAG 결과를 무검증 반환',

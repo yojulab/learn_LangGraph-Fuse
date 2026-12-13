@@ -4,6 +4,7 @@
 
   const REPO_URL = 'https://github.com/yojulab/learn_LangGraph-Fuse';
   const PAGES_URL = 'https://yojulab.github.io/learn_LangGraph-Fuse/';
+  const EDU_SHEET_URL = 'https://docs.google.com/spreadsheets/d/11UWsztNUAzAsCmcY5xHck7ts5f2qiOfHCbv2g5KcCpM/edit?usp=sharing';
 
   DECK.slide({
     id: 'cover',
@@ -20,6 +21,8 @@
       chip(tag, '4 Parts · 12 Chapters', { bg: 'rgba(75,227,166,.16)', fg: '#4BE3A6' });
       chip(tag, 'PayLaw-Guard Book', { bg: 'rgba(47,107,255,.22)', fg: '#9DBBFF' });
       chip(tag, 'Langfuse v4 · AI Gateway · RAGAS', { bg: 'rgba(124,92,255,.22)', fg: '#C7B8FF' });
+      const eduA = h('a', 'edu-sheet-btn', tag, '📊 교육 관련 정보 시트 ↗');
+      eduA.href = EDU_SHEET_URL; eduA.target = '_blank'; eduA.rel = 'noopener noreferrer';
       const repoA = h('a', 'edu-sheet-btn', tag, '💻 GitHub 코드 ↗');
       repoA.href = REPO_URL; repoA.target = '_blank'; repoA.rel = 'noopener noreferrer';
       A(tag, 'fade', 0, { dur: 0.4 });

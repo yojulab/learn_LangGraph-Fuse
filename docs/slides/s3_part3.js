@@ -12,7 +12,7 @@
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 3 · CH.07 DETERMINISTIC VERIFICATION',
-        heading: 'Ch.07: <span class="hr">느리고 비싼 LLM 숫자 채점</span> &rarr; <span class="hl">&lt; 1ms 1원 검산 + Score 역전송</span>',
+        heading: '<span class="hr">느리고 비싼 LLM 숫자 채점</span> &rarr; <span class="hl">&lt; 1ms 1원 검산 + Score 역전송</span>',
         h: 440,
         before: {
           title: '모든 숫자·형식 검증까지 LLM Judge에 의존',
@@ -52,7 +52,7 @@
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 3 · CH.08 RAGAS ASYNC EVALUATION',
-        heading: 'Ch.08: <span class="hr">감에 의존한 청킹</span> &rarr; <span class="hl">RAG Triad 정량 실험 (300 vs 800)</span>',
+        heading: '<span class="hr">감에 의존한 청킹</span> &rarr; <span class="hl">RAG Triad 정량 실험 (300 vs 800)</span>',
         h: 440,
         before: {
           title: '검색 실패와 생성 환각을 구분하지 못함',
@@ -92,7 +92,7 @@
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 3 · CH.09 JUDGE CALIBRATION & REASONING DEBUGGER',
-        heading: 'Ch.09: <span class="hr">미보정 Judge·최종답만 확인</span> &rarr; <span class="hl">Kappa 보정 + 7단계 디버거</span>',
+        heading: '<span class="hr">미보정 Judge·최종답만 확인</span> &rarr; <span class="hl">Kappa 보정 + 7단계 디버거</span>',
         h: 440,
         before: {
           title: '보정 없는 Judge와 블랙박스 실패 분석',
@@ -132,7 +132,7 @@
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 3 · CH.10 GUARDRAILS & RED-TEAMING',
-        heading: 'Ch.10: <span class="hr">프롬프트 주의문만 의존</span> &rarr; <span class="hl">양방향 가드레일 · 레드팀 100%</span>',
+        heading: '<span class="hr">프롬프트 주의문만 의존</span> &rarr; <span class="hl">양방향 가드레일 · 레드팀 100%</span>',
         h: 440,
         before: {
           title: '"절대 공개하지 마세요" 시스템 지시에만 의존',

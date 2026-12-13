@@ -12,7 +12,7 @@
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 2 · CH.04 ZERO-CODE AI GATEWAY',
-        heading: 'Ch.04: <span class="hr">컨테이너별 SDK 강결합</span> &rarr; <span class="hl">Zero-Code AI Gateway</span>',
+        heading: '<span class="hr">컨테이너별 SDK 강결합</span> &rarr; <span class="hl">Zero-Code AI Gateway</span>',
         h: 440,
         before: {
           title: '모든 마이크로서비스에 관측 SDK 직접 침투',
@@ -52,7 +52,7 @@
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 2 · CH.05 HYBRID DISTRIBUTED TRACING',
-        heading: 'Ch.05: <span class="hr">트레이스 파편화·이중 집계</span> &rarr; <span class="hl">W3C traceparent 단일 트리</span>',
+        heading: '<span class="hr">트레이스 파편화·이중 집계</span> &rarr; <span class="hl">W3C traceparent 단일 트리</span>',
         h: 440,
         before: {
           title: 'Gateway 로그와 앱 내부 도구 Span이 분리됨',

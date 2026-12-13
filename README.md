@@ -4,7 +4,7 @@
 >
 > 🔗 **웹 PPT 바로가기**: [https://yojulab.github.io/learn_LangGraph-Fuse/](https://yojulab.github.io/learn_LangGraph-Fuse/)  
 > ([프롤로그 PPT](https://yojulab.github.io/learn_LangGraph-Fuse/prologue.html) · [메인 12챕터 강의 PPT](https://yojulab.github.io/learn_LangGraph-Fuse/lecture.html) · [발표자 창](https://yojulab.github.io/learn_LangGraph-Fuse/presenter.html))  
-> 📋 **과정 설계 & 커리큘럼 시트**: [Google Sheets 커리큘럼 바로가기](https://docs.google.com/spreadsheets/d/11UWsztNUAzAsCmcY5xHck7ts5f2qiOfHCbv2g5KcCpM/edit?usp=sharing)
+> 📋 **교육 관련 정보 (Google Sheets)**: [https://docs.google.com/spreadsheets/d/11UWsztNUAzAsCmcY5xHck7ts5f2qiOfHCbv2g5KcCpM/edit?usp=sharing](https://docs.google.com/spreadsheets/d/11UWsztNUAzAsCmcY5xHck7ts5f2qiOfHCbv2g5KcCpM/edit?usp=sharing)
 
 감에 의존하는 '눈대중 테스트'를 끝내고, **에이전트 기반 설계(Ch.01~03) · 프로덕션 관측성(Ch.04~06) · 정밀 검증 및 보안(Ch.07~10) · 병렬 최적화 및 CI/CD 게이트(Ch.11~12)** 로 이어지는 단일 통합 도메인(**`PayLaw-Guard`: 급여·(주)넥스트워크 취업규칙·대한민국 근로기준법**)의 실행 가능한 코드와 50건 골든셋·30건 레드팀 검증 파이프라인을 제공합니다.
 
@@ -155,6 +155,7 @@ uv run python chapters/ch12_reliability_cicd/quality_gate.py
 ### Web PPT (GitHub Pages: `docs/`)
 
 - **배포 URL**: [https://yojulab.github.io/learn_LangGraph-Fuse/](https://yojulab.github.io/learn_LangGraph-Fuse/)
+- **교육 관련 정보 시트**: [Google Sheets 바로가기](https://docs.google.com/spreadsheets/d/11UWsztNUAzAsCmcY5xHck7ts5f2qiOfHCbv2g5KcCpM/edit?usp=sharing)
 - **분기 덱**: [`docs/index.html`](docs/index.html) (Home) · [`docs/prologue.html`](docs/prologue.html) (프롤로그) · [`docs/lecture.html`](docs/lecture.html) (메인 12챕터) · [`docs/presenter.html`](docs/presenter.html) (발표자 창) · [`docs/viz/`](docs/viz) (12종 HTML 시각화)
 
 ---

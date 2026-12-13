@@ -12,7 +12,7 @@
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 4 · CH.11 LATENCY & COST OPTIMIZATION',
-        heading: 'Ch.11: <span class="hr">직렬 I/O · 일괄 고추론 호출</span> &rarr; <span class="hl">Fan-out + Effort Cascading</span>',
+        heading: '<span class="hr">직렬 I/O · 일괄 고추론 호출</span> &rarr; <span class="hl">Fan-out + Effort Cascading</span>',
         h: 440,
         before: {
           title: 'Ch.03 직렬 실행 + 장문 프롬프트 + 고정 High 모델',

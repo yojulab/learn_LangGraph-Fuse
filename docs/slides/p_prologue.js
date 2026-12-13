@@ -3,6 +3,7 @@
   const { title, card, chip, abbr } = UI;
 
   const REPO_URL = 'https://github.com/yojulab/learn_LangGraph-Fuse';
+  const EDU_SHEET_URL = 'https://docs.google.com/spreadsheets/d/11UWsztNUAzAsCmcY5xHck7ts5f2qiOfHCbv2g5KcCpM/edit?usp=sharing';
 
   DECK.part('prologue', 'Prologue · 강사 소개 & 검증형 에이전트 4대 원칙 (4장)', '#2F6BFF');
 
@@ -28,6 +29,7 @@
         <div>
           <div class="row" style="gap:10px;flex-wrap:wrap">
             <span class="chip" style="background:var(--blue-l);color:var(--blue-d)">Tech-driven Business Architect</span>
+            <a class="edu-sheet-pill" href="${EDU_SHEET_URL}" target="_blank" rel="noopener noreferrer">📊 교육 관련 정보 시트 열기 ↗</a>
             <a class="edu-sheet-pill" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">💻 GitHub 저장소 ↗</a>
           </div>
           <div class="h3" style="margin-top:10px">오상훈 대표 <span class="b2" style="font-weight:600;color:var(--fg2)">· 22년 차 대형 SI 아키텍트 &amp; AI 에이전트 검증 연구원</span></div>
@@ -51,7 +53,7 @@
           <tr><td><b>AI / LLMOps</b></td><td>점선면 연구소 대표 — LangChain · LangGraph · Langfuse v4 기반 검증형 AI 시스템 설계</td></tr>
           <tr><td><b>실전 교육 PM</b></td><td>AI 전문 교육 PM / 누적 <b>7,000시간+</b> 실전 강의 및 기업 AX 컨설팅</td></tr>
           <tr><td><b>사전 필요 지식</b></td><td><b>DevOps</b> (Docker / Docker Compose) · <b>Prompt Engineering</b></td></tr>
-          <tr><td><b>실습 저장소</b></td><td><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--blue-d);font-weight:700">GitHub (learn_LangGraph-Fuse · 12 Chapters) ↗</a></td></tr>
+          <tr><td><b>교육 정보 &amp; 저장소</b></td><td><a href="${EDU_SHEET_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--blue-d);font-weight:700">교육 관련 정보 시트(Google Sheets) ↗</a> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--blue-d);font-weight:700">GitHub (learn_LangGraph-Fuse) ↗</a></td></tr>
         </tbody>
       </table>`;
       A(right, 'up', 0.18, { dur: 0.45 });
