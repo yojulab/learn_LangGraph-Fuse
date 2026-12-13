@@ -107,7 +107,7 @@
     title: '12챕터 전체 마스터 편성표 & 완료 기준 (DoD)',
     notes: '12개 챕터 각각의 구현 모듈과 pytest 완료 기준 요약표입니다.',
     build(el, A) {
-      const T = title(el, 'CURRICULUM · 12 CHAPTERS', '12챕터 완주 <span class="hb">마스터 맵</span> · 사전 지식 <span class="hl">DevOps · Prompt Engineering</span>', { y: 46 });
+      const T = title(el, 'CURRICULUM · 12 CHAPTERS', '12챕터 완주 <span class="hb">마스터 맵</span> · <span class="hl">PayLaw-Guard</span> 완료 기준', { y: 46 });
       A(T.t, 'up', 0, { dur: 0.4 });
 
       const c = card(el, { x: 100, y: 195, w: 1720, h: 745, pad: 18 });

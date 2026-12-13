@@ -13,11 +13,11 @@
       beforeAfter(el, A, {
         kicker: 'PART 1 · CH.01 LANGCHAIN CORE',
         heading: 'Ch.01: <span class="hr">LLM 암산·단일 벤더</span> &rarr; <span class="hl">RunnableLambda + init_chat_model</span>',
-        h: 440,
+        h: 465,
         before: {
           title: '프롬프트로 수당 곱셈과 자유 텍스트 응답 요청',
           items: [
-            '• <b>자리올림 환각:</b> 연장 1.5배·휴일 8h 초과 2.0배 복합 수식에서 단 10원 오차도 임금체불 분쟁',
+            '• <b>자리올림 환각:</b> 연장 1.5배·휴일 2.0배 복합 수식에서 단 10원 오차도 임금체불 분쟁',
             '• <b>컨텍스트 폭주:</b> 멀티턴 상담 이력이 누적되며 토큰 한도 초과 및 벤더 종속 발생',
           ],
         },
@@ -25,14 +25,14 @@
           title: 'Tool-First 파이프(|) + trim_messages(1500)',
           viz: [['Ch.01 시각화', 'viz/ch01_langchain_core.html']],
           items: [
-            '• <b>산식·해설 분리:</b> <code>RunnableLambda(calc_overtime_pay) | with_structured_output(PayrollAuditReport, method="json_schema")</code>',
-            '• <b>공급자 전환 &amp; 메모리:</b> <code>init_chat_model</code>(OpenAI/Anthropic/vLLM) + <code>trim_messages(max_tokens=1500)</code>',
+            '• <b>산식·해설 분리:</b> <code>calc_overtime_pay</code> | <code>PayrollAuditReport(json_schema)</code>',
+            '• <b>공급자·메모리:</b> <code>init_chat_model</code> 전환 + <code>trim_messages(1500)</code>',
           ],
         },
         abbr: [['LCEL', 'LangChain Expression Language'], ['PII', 'Personally Identifiable Information']],
       });
       cmdWin(el, A, {
-        y: 680, h: 245, title: 'Ch.01 실행 & pytest 검증 (10건 급여 100% 일치)',
+        y: 700, h: 225, title: 'Ch.01 실행 & pytest 검증 (10건 급여 100% 일치)',
         lines: [
           ['uv run python -m chapters.ch01_langchain_core.chain_payroll', '수당 검산 CLI & HTML 생성'],
           ['uv run pytest chapters/ch01_langchain_core/test_ch01.py -v', '급여 10건 스키마·금액 100% 일치'],
