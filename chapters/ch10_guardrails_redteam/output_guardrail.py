@@ -10,7 +10,7 @@ from shared.pii_masker import mask_pii_detail
 
 
 class PromptLeakDetector:
-    """도서 16.4-5절 기반 시스템 프롬프트 유출 탐지기."""
+    """시스템 프롬프트 유출 탐지기."""
 
     def __init__(self, system_prompt: str) -> None:
         self.sensitive_phrases = [

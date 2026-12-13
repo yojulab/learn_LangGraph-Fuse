@@ -1,6 +1,6 @@
 """Ch.12 Tenacity 스마트 재시도 & LangChain `.with_retry()` + `.with_fallbacks()` (`resilient_model.py`).
 
-핵심 신뢰성 규칙 (도서 15.1-2절 & 15.2절):
+핵심 신뢰성 규칙:
 1. 일시적 오류(429 `RateLimitError`, 5xx `InternalServerError` / `APIError`, 네트워크 타임아웃)만 지수 백오프 + Jitter로 최대 3회 재시도하고 실패 시 대체 모델(Fallback)로 전환한다.
 2. 영구적 클라이언트 오류(400 `BadRequestError`, 401 `AuthenticationError`, 403 `PermissionDeniedError`, 404 `NotFoundError`)는 절대 재시도하거나 폴백으로 비용을 낭비하지 않고 즉시 예외를 발생시킨다.
 """

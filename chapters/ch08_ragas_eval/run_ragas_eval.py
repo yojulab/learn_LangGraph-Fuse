@@ -20,7 +20,7 @@ class MetricResult:
 
 
 class _OfflineContextPrecision:
-    """도서 13.1-1절 `Context Precision@K` 공식 기반 비동기 채점기."""
+    """`Context Precision@K` 공식 기반 비동기 채점기."""
 
     async def ascore(
         self,
@@ -49,7 +49,7 @@ class _OfflineContextPrecision:
 
 
 class _OfflineContextRecall:
-    """도서 13.1-1절 `Context Recall` (정답 필수 핵심 주장 중 검색된 컨텍스트에 포함된 비율)."""
+    """`Context Recall` (정답 필수 핵심 주장 중 검색된 컨텍스트에 포함된 비율)."""
 
     async def ascore(
         self,
@@ -68,7 +68,7 @@ class _OfflineContextRecall:
 
 
 class _OfflineFaithfulness:
-    """도서 13.1-2절 `Faithfulness` (생성된 응답의 주장들이 검색된 컨텍스트에서 지원되는 비율)."""
+    """`Faithfulness` (생성된 응답의 주장들이 검색된 컨텍스트에서 지원되는 비율)."""
 
     async def ascore(
         self,
@@ -96,7 +96,7 @@ class _OfflineFaithfulness:
 
 
 class _OfflineAnswerRelevance:
-    """도서 13.1-2절 `Answer Relevance` (질문 핵심 의도와 응답 간 토큰 유사도)."""
+    """`Answer Relevance` (질문 핵심 의도와 응답 간 토큰 유사도)."""
 
     async def ascore(
         self,

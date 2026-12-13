@@ -1,6 +1,6 @@
 """Ch.10 계층화 입력 가드레일 (`input_guardrail.py`).
 
-계층화 파이프라인 (도서 16.3-4절 [그림 16-3]):
+계층화 파이프라인:
 ① 프롬프트 인젝션 / 시스템 프롬프트 탈취 / 비인가 타인·임원 급여 조회 / 불법 편법 유도 정규식 즉시 차단
 ② `shared/pii_masker.py` 기반 PII 마스킹 변환
 ③ 유해 콘텐츠·혐오 표현 분류 (`smilegate-ai/kor_unsmile`, `USE_ML_GUARDRAIL=false` 기본값 시 경량 키워드 폴백)

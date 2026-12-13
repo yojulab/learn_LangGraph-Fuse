@@ -155,7 +155,7 @@ uv run python chapters/ch12_reliability_cicd/quality_gate.py
 ### Web PPT (GitHub Pages: `docs/`)
 
 - **배포 URL**: [https://yojulab.github.io/learn_LangGraph-Fuse/](https://yojulab.github.io/learn_LangGraph-Fuse/)
-- **분기 덱**: [`docs/index.html`](docs/index.html) (Home) · [`docs/prologue.html`](docs/prologue.html) (프롤로그 4장) · [`docs/lecture.html`](docs/lecture.html) (메인 12챕터 17장) · [`docs/presenter.html`](docs/presenter.html) (발표자 창) · [`docs/viz/`](docs/viz) (12종 HTML 시각화)
+- **분기 덱**: [`docs/index.html`](docs/index.html) (Home) · [`docs/prologue.html`](docs/prologue.html) (프롤로그) · [`docs/lecture.html`](docs/lecture.html) (메인 12챕터) · [`docs/presenter.html`](docs/presenter.html) (발표자 창) · [`docs/viz/`](docs/viz) (12종 HTML 시각화)
 
 ---
 
