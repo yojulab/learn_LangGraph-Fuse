@@ -13,7 +13,7 @@
     chap: '강사 소개 & 경력',
     theme: 'paper',
     title: "Let's AX. — 오상훈 대표 프로필 & 경력 사항",
-    notes: '강사 프로필, LinkedIn/Facebook QR, GitHub 저장소 링크 및 주요 경력 요약입니다. 본 과정의 사전 필요 지식은 DevOps와 Prompt Engineering입니다.',
+    notes: '강사 프로필, LinkedIn/Facebook QR, GitHub 저장소 링크 및 주요 경력 요약입니다. 본 과정의 사전 필요 지식은 DevOps, LLMOps, Loop Engineering입니다.',
     build(el, A) {
       const T = title(el, "LET'S AX. · PAYLAW-GUARD BOOK", '오상훈 대표 <span class="hb">프로필 &amp; 주요 경력</span>', { y: 44 });
       A(T.t, 'up', 0, { dur: 0.4 });
@@ -52,7 +52,7 @@
           <tr><td><b>엔터프라이즈 SI</b></td><td>22년 차 대형 SI 프로젝트 리드 (Samsung, SK, LG 등) 및 분산 아키텍처 설계</td></tr>
           <tr><td><b>AI / LLMOps</b></td><td>점선면 연구소 대표 — LangChain · LangGraph · Langfuse v4 기반 검증형 AI 시스템 설계</td></tr>
           <tr><td><b>실전 교육 PM</b></td><td>AI 전문 교육 PM / 누적 <b>7,000시간+</b> 실전 강의 및 기업 AX 컨설팅</td></tr>
-          <tr><td><b>사전 필요 지식</b></td><td><b>DevOps</b> (Docker / Docker Compose) · <b>Prompt Engineering</b></td></tr>
+          <tr><td><b>사전 필요 지식</b></td><td><b>DevOps</b> · <b>LLMOps</b> · <b>Loop Engineering</b></td></tr>
           <tr><td><b>교육 정보 &amp; 저장소</b></td><td><a href="${EDU_SHEET_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--blue-d);font-weight:700">교육 관련 정보 시트(Google Sheets) ↗</a> · <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--blue-d);font-weight:700">GitHub (learn_LangGraph-Fuse) ↗</a></td></tr>
         </tbody>
       </table>`;

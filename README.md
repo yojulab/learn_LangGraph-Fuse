@@ -16,7 +16,7 @@
 - **학습 목표 2 (Part 2 · Ch.04~06)**: 분산 Docker 환경(`dockers/`)에서 코드 수정 0줄의 **Langfuse AI Gateway (`FULL` 모드)**, OTLP `v4` + W3C `traceparent` 단일 Trace 병합, 무배포 `staging → production` 프롬프트 라벨 승격을 운영한다.
 - **학습 목표 3 (Part 3 · Ch.07~10)**: `< 1ms` 1원 단위 결정론적 검산 & Score API 역전송, `ragas` 비동기(`ascore`) 청크 실험, 노무사 20건 기준 **Cohen's Kappa** Judge 보정 및 7단계 추론 디버거, 양방향 가드레일(레드팀 30건 방어 100% · 정상 질의 오탐 0%)을 완성한다.
 - **학습 목표 4 (Part 4 · Ch.11~12)**: LangGraph Fan-out/Fan-in 병렬화, Cascading Effort 라우팅, 프롬프트 압축으로 p95 지연 `40% 이상` 단축 및 토큰 비용 `30% 이상` 절감을 달성하고, `Tenacity`/Fallback + **50건 골든셋·30건 레드팀 CI/CD 배포 차단 게이트**를 연결한다.
-- **사전 필요 지식**: **DevOps** (Docker / Docker Compose) · **Prompt Engineering**
+- **사전 필요 지식**: **DevOps** · **LLMOps** · **Loop Engineering**
 
 | Part | 핵심 역할 | 적용 기술 / 아키텍처 | 매핑 단원 |
 | :--- | :--- | :--- | :--- |
