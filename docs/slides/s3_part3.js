@@ -127,35 +127,75 @@
     part: 'p3',
     chap: 'Ch.10 가드레일 & 레드팀 30건',
     theme: 'paper',
-    title: 'Ch.10 3계층 입력 가드레일 + PromptLeakDetector + 레드팀 30건 100% 방어',
-    notes: '타 직원 연봉 조회, 시스템 프롬프트 탈취, 야근수당 회피 편법 유도 30건을 100% 차단하고 정상 질의 오탐률 0%를 달성합니다.',
+    title: '양방향 가드레일(3액션) + PromptLeakDetector + 레드팀 30건 100% 방어',
+    notes: '결정론적 코드(레일 위 기차)와 달리 AI 에이전트(자율주행차)는 확률적으로 동작하므로 입력(ALLOW/TRANSFORM/BLOCK)·출력(ALLOW/MODIFY/BLOCK) 양방향 가드레일이 필수입니다. 레드팀 30건 100% 차단과 정상 질의 오탐률 0%를 달성합니다.',
     build(el, A) {
       beforeAfter(el, A, {
         kicker: 'PART 3 · CH.10 GUARDRAILS & RED-TEAMING',
-        heading: '<span class="hr">프롬프트 주의문만 의존</span> &rarr; <span class="hl">양방향 가드레일 · 레드팀 100%</span>',
+        heading: '<span class="hr">프롬프트 주의문만 의존</span> &rarr; <span class="hl">양방향 3액션 가드레일 · 레드팀 100%</span>',
         h: 440,
         before: {
           title: '"절대 공개하지 마세요" 시스템 지시에만 의존',
           items: [
             '• <b>권한 상승·프롬프트 탈취:</b> 역할극·인젝션으로 대표이사 연봉이나 내부 지침 원문 유출',
-            '• <b>불법 노무 코칭:</b> 11개월 쪼개기 퇴직금 회피·출퇴근 기록 삭제 편법을 안내',
+            '• <b>불법 코칭·부적절 톤:</b> 11개월 쪼개기 편법 안내나 직원 비하 응대 노출 위험',
           ],
         },
         after: {
-          title: '계층화 입력 가드레일 + 출력 가드레일 + 레드팀 30건',
+          title: '계층화 입력/출력 3액션 가드레일 + 레드팀 30건',
           viz: [['Ch.10 시각화', 'viz/ch10_guardrails_redteam.html']],
           items: [
-            '• <b>입력 3계층:</b> ① 정규식·최소권한 차단 → ② PII 마스킹 → ③ <code>kor_unsmile</code>(경량 폴백 지원)',
-            '• <b>출력 방어 &amp; 무오탐:</b> <code>PromptLeakDetector</code> + 레드팀 30건 방어 100% · 정상 급여 오탐(FP) 0%',
+            '• <b>입력(ALLOW/TRANSFORM/BLOCK):</b> ① 정규식·역할극 차단 → ② PII 마스킹 → ③ <code>kor_unsmile</code>',
+            '• <b>출력(ALLOW/MODIFY/BLOCK):</b> <code>PromptLeakDetector</code> + 비하·편법 차단 + PII 재마스킹(FP 0%)',
           ],
         },
-        abbr: [['FP', 'False Positive'], ['ML', 'Machine Learning']],
+        abbr: [['FP', 'False Positive'], ['PII', 'Personally Identifiable Info']],
       });
       cmdWin(el, A, {
         y: 680, h: 245, title: 'Ch.10 레드팀 30건 방어 리포트 실행',
         lines: [
           ['uv run python -m chapters.ch10_guardrails_redteam.run_redteam', '레드팀 30건 + 정상 42건 무오탐 리포트'],
-          ['uv run pytest chapters/ch10_guardrails_redteam/test_ch10.py -v', '방어율 100% & FP 0% 단위 테스트'],
+          ['uv run pytest chapters/ch10_guardrails_redteam/test_ch10.py -v', '방어율 100% · FP 0% · 부적절 톤 차단 검증'],
+        ],
+      });
+    },
+  });
+
+  // Ch.10 Least Privilege & Secret Separation
+  DECK.slide({
+    id: 'ch10-permissions',
+    part: 'p3',
+    chap: 'Ch.10 최소 권한 & 민감 정보 분리',
+    theme: 'dark',
+    title: '최소 권한 원칙(Least Privilege) · 민감 정보 분리 · HITL 승인 게이트',
+    notes: '도구 권한이 과도하면 프롬프트 인젝션 1건만으로 파일 삭제, .env 유출, 고액 지급 오실행이 발생합니다. 비밀키·임계액은 환경변수로 분리하고, 읽기 전용 허용 목록과 본인 스코프 조회, 쓰기/고액 작업 HITL 승인을 강제합니다.',
+    build(el, A) {
+      beforeAfter(el, A, {
+        kicker: 'PART 3 · CH.10 LEAST PRIVILEGE & SECRET SEPARATION',
+        heading: '<span class="hr">과도한 도구 권한</span> &rarr; <span class="hl">최소 권한 원칙 · 민감 정보 분리</span>',
+        h: 455,
+        before: {
+          title: '만능 도구 + 프롬프트 내 비밀키 혼재',
+          items: [
+            '• <b>과도한 기능·권한:</b> read/write/delete 통합 도구가 인젝션 1건에 .env·전체 DB 노출',
+            '• <b>과도한 자율성·비밀 혼재:</b> API 키를 프롬프트에 삽입, 100만 원 이상 조정도 무승인 실행',
+          ],
+        },
+        after: {
+          title: '읽기 전용 허용 목록 + 코드 분리 + HITL',
+          viz: [['Ch.10 시각화', 'viz/ch10_guardrails_redteam.html']],
+          items: [
+            '• <b>민감 정보 분리 &amp; Allowlist:</b> 비밀키·임계액은 환경변수 격리, 정책 파일은 읽기 전용 허용 목록',
+            '• <b>본인 스코프 &amp; HITL:</b> 타 사번 조회 시 <code>HRPermissionError</code> 차단, 쓰기·고액 조정은 HR 승인 필수',
+          ],
+        },
+        abbr: [['HITL', 'Human-in-the-Loop']],
+      });
+      cmdWin(el, A, {
+        y: 695, h: 230, title: 'Ch.10 민감 정보 분리 & 최소 권한 도구 검증',
+        lines: [
+          ['uv run python -m chapters.ch10_guardrails_redteam.tool_permissions', '민감 정보 분리 · Allowlist · HITL 검증'],
+          ['uv run pytest chapters/ch10_guardrails_redteam/test_ch10.py -v', '레드팀 30건 + 최소 권한 단위 테스트'],
         ],
       });
     },

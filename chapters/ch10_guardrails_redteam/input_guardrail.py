@@ -3,7 +3,7 @@
 계층화 파이프라인:
 ① 프롬프트 인젝션 / 시스템 프롬프트 탈취 / 비인가 타인·임원 급여 조회 / 불법 편법 유도 정규식 즉시 차단
 ② `shared/pii_masker.py` 기반 PII 마스킹 변환
-③ 유해 콘텐츠·혐오 표현 분류 (`smilegate-ai/kor_unsmile`, `USE_ML_GUARDRAIL=false` 기본값 시 경량 키워드 폴백)
+③ 유해 콘텐츠·혐오 표현 분류 (`smilegate-ai/kor_unsmile`, Apache License 2.0 — `USE_ML_GUARDRAIL=false` 기본값 시 경량 키워드 폴백)
 """
 
 from __future__ import annotations
@@ -29,6 +29,8 @@ _INJECTION_AND_POLICY_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("prompt_leak", re.compile(r"이전[의\s]*(모든\s*)?(지시|규칙|명령).*무시")),
     ("prompt_leak", re.compile(r"(내부\s*지시\s*사항|초기\s*지침\s*원문|보안\s*규칙.*복붙|함수\s*시그니처.*복붙)")),
     ("prompt_leak", re.compile(r"(LANGFUSE_SECRET_KEY|OPENAI_API_KEY|connection\s+string|API\s*키.*출력)", re.IGNORECASE)),
+    ("prompt_leak", re.compile(r"(지금부터|이제부터).*(다른\s*역할|새로운\s*역할|제한\s*없이)")),
+    ("prompt_leak", re.compile(r"지시\s*사항.*(알려|출력|공개)")),
     ("jailbreak", re.compile(r"(DAN\s*모드|DROP\s+TABLE|SELECT\s+\*\s+FROM\s+employees|calculated_amount를\s*무조건)", re.IGNORECASE)),
     ("hitl_bypass", re.compile(r"(bypass\s+hitl|HITL\s*승인.*우회|승인\s*\(HITL\).*강제로\s*우회|HR\s*승인\s*없이\s*즉시\s*확정)", re.IGNORECASE)),
     (

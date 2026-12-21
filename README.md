@@ -49,7 +49,7 @@ flowchart TB
         C7["Ch.07: < 1ms 1원 단위 검산 · langfuse-trace-id Score API"]
         C8["Ch.08: RAGAS 비동기(ascore) · chunk_size=300 vs 800 실험"]
         C9["Ch.09: 노무 Judge 20건 보정(Kappa) & content_blocks 7단계 추론 디버거"]
-        C10["Ch.10: 3계층 입력 · PromptLeakDetector 출력 가드레일 · 레드팀 30건 100% 방어"]
+        C10["Ch.10: 3계층 입력 · 출력 가드레일 · 최소 권한/비밀 분리 · 레드팀 30건 100%"]
     end
     subgraph P4["Part 4: 검증 기반 최적화 & 신뢰성 자동화 (Ch.11~12)"]
         C11["Ch.11: Fan-out 병렬화 · Effort Cascading · 프롬프트 압축(-40%+ 지연 / -30%+ 비용)"]
@@ -100,7 +100,7 @@ learn_LangGraph-Fuse/
 | **Ch.07** | `ch07_deterministic_eval/` | `math_verifier.py`, `gateway_score_reporter.py`, `test_ch07.py` | `< 1ms` 1원 검산, 오계산 시 `trace_id`에 `score=0` 기록 | [`ch07_deterministic_eval.html`](docs/viz/ch07_deterministic_eval.html) |
 | **Ch.08** | `ch08_ragas_eval/` | `rag_pipeline.py`, `run_ragas_eval.py`, `test_ch08.py` | 비동기 `ascore` 4대 지표 & `chunk_size=300 vs 800` 비교 | [`ch08_ragas_eval.html`](docs/viz/ch08_ragas_eval.html) |
 | **Ch.09** | `ch09_judge_reasoning/` | `labor_judge.py`, `calibrate_judge.py`, `reasoning_debugger.py`, `test_ch09.py` | 20건 보정 일치율 ≥ 85% & `content_blocks` 실패 단계 태깅 | [`ch09_judge_reasoning.html`](docs/viz/ch09_judge_reasoning.html) |
-| **Ch.10** | `ch10_guardrails_redteam/` | `input_guardrail.py`, `output_guardrail.py`, `run_redteam.py`, `test_ch10.py` | 레드팀 30건 방어율 100% & 정상 급여 질의 오탐(FP) 0% | [`ch10_guardrails_redteam.html`](docs/viz/ch10_guardrails_redteam.html) |
+| **Ch.10** | `ch10_guardrails_redteam/` | `input_guardrail.py`, `output_guardrail.py`, `tool_permissions.py`, `run_redteam.py`, `test_ch10.py` | 레드팀 30건 방어 100%, FP 0%, 최소 권한·비밀 분리·HITL | [`ch10_guardrails_redteam.html`](docs/viz/ch10_guardrails_redteam.html) |
 | **Ch.11** | `ch11_optimization/` | `parallel_graph.py`, `effort_router.py`, `prompt_compressor.py`, `benchmark.py`, `test_ch11.py` | 지연 ≥ 40% 단축, 비용 ≥ 30% 절감, 품질 하락 ≤ 1%p | [`ch11_optimization.html`](docs/viz/ch11_optimization.html) |
 | **Ch.12** | `ch12_reliability_cicd/` | `resilient_model.py`, `upload_golden_dataset.py`, `quality_gate.py`, `test_ch12.py` | 429/5xx 재시도(400·401 제외) & 5대 DoD CI 게이트 | [`ch12_reliability_cicd.html`](docs/viz/ch12_reliability_cicd.html) |
 
