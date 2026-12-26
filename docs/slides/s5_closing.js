@@ -10,7 +10,7 @@
     title: '12챕터 완결: CI/CD 품질 게이트 스코어카드 & 프로덕션 체크리스트',
     notes: '12개 챕터 전체 pytest, Golden 50 + RedTeam 30 품질 게이트, 분산 Docker 인프라, 12종 HTML 시각화를 모두 완주했습니다.',
     build(el, A) {
-      const T = title(el, 'CLOSING · DEFINITION OF DONE (DoD)', '<span class="hl">급여 1원도 틀리지 않는</span> 12챕터 검증 루프 완결', { y: 52 });
+      const T = title(el, 'CLOSING · DEFINITION OF DONE (DoD)', '<span class="hl">100번 실행해도 흔들리지 않는</span> 검증 파이프라인 완결', { y: 52 });
       A(T.t, 'up', 0, { dur: 0.4 });
 
       const kpis = [

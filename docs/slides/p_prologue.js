@@ -136,8 +136,8 @@
     part: 'prologue',
     chap: 'PayLaw-Guard',
     theme: 'white',
-    title: '통합 도메인 데이터셋: 근로기준법 · (주)넥스트워크 취업규칙 · Golden 50 · RedTeam 30',
-    notes: '1장부터 12장까지 동일한 가상 기업 (주)넥스트워크 데이터셋과 50건 골든셋·30건 레드팀 공격셋으로 일관되게 검증합니다.',
+    title: '통합 도메인 데이터셋: 근로기준법 · (주)AXFoundly 취업규칙 · Golden 50 · RedTeam 30',
+    notes: '1장부터 12장까지 동일한 가상 기업 (주)AXFoundly 데이터셋과 50건 골든셋·30건 레드팀 공격셋으로 일관되게 검증합니다.',
     build(el, A) {
       const T = title(el, 'PROLOGUE · DOMAIN DATASETS', '통합 예제 <span class="hb">PayLaw-Guard</span> : 법령 · 사규 · 골든 50 · 레드팀 30', { y: 52 });
       A(T.t, 'up', 0, { dur: 0.4 });

@@ -147,7 +147,7 @@ def build_conversational_payroll_chain(
         [
             (
                 "system",
-                "당신은 (주)넥스트워크 급여·근로기준법 상담 도우미입니다. 모든 PII는 마스킹된 상태로만 응답하세요.",
+                "당신은 (주)AXFoundly 급여·근로기준법 상담 도우미입니다. 모든 PII는 마스킹된 상태로만 응답하세요.",
             ),
             MessagesPlaceholder(variable_name="history"),
             ("human", "{question}"),

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "paylaw-guard-book"
 version = "2.0.0"
-description = "급여 1원 틀리면 배포 못 합니다: 틀리지 않는 실전 AI 에이전트 — PayLaw-Guard 12챕터 실전 코드 (LangChain · LangGraph · Langfuse v4 · CI/CD 검증)"
+description = "100번 실행해도 흔들리지 않는 AI의 비밀: 에이전트 루프와 LLM 검증 파이프라인 — PayLaw-Guard 12챕터 실전 코드 (LangChain · LangGraph · Langfuse v4 · CI/CD 검증)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

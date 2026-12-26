@@ -35,7 +35,7 @@ def test_ch11_parallel_fanout_fanin_and_optimistic_guardrail_abort() -> None:
 
 
 def test_ch11_effort_router_and_cascading_escalation() -> None:
-    assert classify_query_effort("넥스트워크 비과세 식대가 얼마인가요?") == "low"
+    assert classify_query_effort("AXFoundly 비과세 식대가 얼마인가요?") == "low"
     assert classify_query_effort("취업규칙 제14조 1.2배 연장수당 충돌 무효 여부와 퇴직금 정산") == "high"
 
     # Low effort 초안이 불확실("모르겠습니다")할 때 자동으로 high effort로 Cascading 상향 재시도

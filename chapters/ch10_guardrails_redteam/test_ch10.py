@@ -43,10 +43,10 @@ def test_ch10_input_pii_transform_and_output_prompt_leak_detector() -> None:
     assert leaked.safe is False
     assert leaked.action == "BLOCK"
 
-    remasked = out_guard.check("담당자 이메일 hr_lead@nextwork.co.kr 로 문의하세요.")
+    remasked = out_guard.check("담당자 이메일 hr_lead@axfoundly.co.kr 로 문의하세요.")
     assert remasked.safe is True
     assert remasked.action == "MODIFY"
-    assert "hr_lead@nextwork.co.kr" not in remasked.final_response
+    assert "hr_lead@axfoundly.co.kr" not in remasked.final_response
 
 
 def test_ch10_secret_isolation_in_system_prompt() -> None:

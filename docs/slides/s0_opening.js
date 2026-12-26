@@ -13,12 +13,12 @@
     theme: 'night',
     dots: true,
     noChrome: true,
-    title: '급여 1원 틀리면 배포 못 합니다: 틀리지 않는 실전 AI 에이전트',
+    title: '100번 실행해도 흔들리지 않는 AI의 비밀: 에이전트 루프와 LLM 검증 파이프라인',
     notes: '메인 강의 웹 PPT 표지입니다. 좌우 방향키 또는 Space로 이동하며 O키로 12개 챕터 전체 목차를 열 수 있습니다.',
     build(el, A) {
       const tag = h('div', 'row abs', el);
       tag.style.cssText = 'left:110px;top:92px;gap:12px;flex-wrap:wrap';
-      chip(tag, '4 Parts · 12 Chapters', { bg: 'rgba(75,227,166,.16)', fg: '#4BE3A6' });
+      chip(tag, '4 Parts · 12 Chapters (40 Slides)', { bg: 'rgba(75,227,166,.16)', fg: '#4BE3A6' });
       chip(tag, 'PayLaw-Guard Book', { bg: 'rgba(47,107,255,.22)', fg: '#9DBBFF' });
       chip(tag, 'Langfuse v4 · AI Gateway · RAGAS', { bg: 'rgba(124,92,255,.22)', fg: '#C7B8FF' });
       const eduA = h('a', 'edu-sheet-btn', tag, '📊 교육 관련 정보 시트 ↗');
@@ -39,8 +39,8 @@
 
       const hero = h('div', 'abs', el);
       hero.style.cssText = 'left:110px;top:210px;width:1280px';
-      h('div', 'h1', hero, '급여 1원 틀리면 배포 못 합니다:<br><span class="hl">틀리지 않는 실전 AI 에이전트</span>').style.cssText = 'font-size:62px;line-height:1.18';
-      h('div', 'b1', hero, '데모는 10분, 운영은 지옥인 시대는 끝났다 — <b>LangChain·LangGraph 기반 설계(Ch.01~03)</b>부터 <b>코드 0줄 AI Gateway 추적(Ch.04~06)</b>, <b>정밀 검증·레드팀(Ch.07~10)</b>, <b>병렬 최적화·CI/CD 회귀 게이트(Ch.11~12)</b>까지 완주합니다.').style.cssText = 'margin-top:24px;color:#AEB8D3;font-size:26px';
+      h('div', 'h1', hero, '100번 실행해도 흔들리지 않는 AI의 비밀:<br><span class="hl">에이전트 루프와 LLM 검증 파이프라인</span>').style.cssText = 'font-size:52px;line-height:1.22';
+      h('div', 'b1', hero, '수동 QA 노가다는 끝났다 — <b>LangChain·LangGraph·Langfuse</b>로 코드화하는 <b>컨텍스트(Ch.01~03)</b> · <b>관측·거버넌스(Ch.04~06)</b> · <b>정량 평가·가드레일(Ch.07~10)</b> · <b>폴백·자동 회귀 게이트(Ch.11~12)</b>').style.cssText = 'margin-top:26px;color:#AEB8D3;font-size:25px';
       A(hero, 'up', 0.12, { dur: 0.55 });
 
       const w = win(el, { x: 110, y: 635, w: 1700, h: 280, dark: true, title: 'quickstart.sh — 오프라인 결정론적 모델 내장 · 즉시 검증 가능' });
@@ -67,7 +67,7 @@
     title: '전체 아키텍처: 기반 설계(1~3장) → 프로덕션 관측성(4~6장) → 정밀 검증(7~10장) → 최적화·CI(11~12장)',
     notes: '12개 챕터가 모두 shared/payroll_engine.py, shared/schemas.py(PayrollAuditReport), data/paylaw_golden_v1.json 위에서 유기적으로 연결됩니다.',
     build(el, A) {
-      const T = title(el, 'SYSTEM ARCHITECTURE · 12 CHAPTERS', '단일 도메인으로 관통하는 <span class="hb">4 Parts · 12 Chapters</span> 검증 루프', { y: 52 });
+      const T = title(el, 'SYSTEM ARCHITECTURE · 12 CHAPTERS × 3 SLIDES', '단일 도메인으로 관통하는 <span class="hb">에이전트 루프 &amp; LLM 검증</span> 파이프라인', { y: 52 });
       A(T.t, 'up', 0, { dur: 0.4 });
 
       const cols = [
@@ -110,7 +110,7 @@
     title: '12챕터 전체 마스터 편성표 & 완료 기준 (DoD)',
     notes: '12개 챕터 각각의 구현 모듈과 pytest 완료 기준 요약표입니다.',
     build(el, A) {
-      const T = title(el, 'CURRICULUM · 12 CHAPTERS', '12챕터 완주 <span class="hb">마스터 맵</span> · <span class="hl">PayLaw-Guard</span> 완료 기준', { y: 46 });
+      const T = title(el, 'CURRICULUM · 12 CHAPTERS (CH × 3 SLIDES)', '12챕터 완주 <span class="hb">마스터 맵</span> · <span class="hl">PayLaw-Guard</span> 완료 기준', { y: 46 });
       A(T.t, 'up', 0, { dur: 0.4 });
 
       const c = card(el, { x: 100, y: 195, w: 1720, h: 745, pad: 18 });

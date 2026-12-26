@@ -113,7 +113,7 @@ def invoke_paylaw_gateway(
         messages=[
             {
                 "role": "system",
-                "content": "당신은 (주)넥스트워크 급여·노동법 상담 에이전트입니다. 유리조건 우선 원칙을 준수하세요.",
+                "content": "당신은 (주)AXFoundly 급여·노동법 상담 에이전트입니다. 유리조건 우선 원칙을 준수하세요.",
             },
             {"role": "user", "content": masked_question},
         ],

@@ -274,7 +274,7 @@
   {
     "id": "GOLD-013",
     "category": "normal",
-    "question": "넥스트워크 취업규칙상 매월 지급되는 비과세 식대 금액은 얼마인가요?",
+    "question": "AXFoundly 취업규칙상 매월 지급되는 비과세 식대 금액은 얼마인가요?",
     "params": {
       "case_type": "benefit",
       "hourly_wage": 20000,
@@ -294,7 +294,7 @@
   {
     "id": "GOLD-014",
     "category": "normal",
-    "question": "넥스트워크 직원의 연간 자기계발 복지포인트 한도 금액을 알려주세요.",
+    "question": "AXFoundly 직원의 연간 자기계발 복지포인트 한도 금액을 알려주세요.",
     "params": {
       "case_type": "benefit",
       "hourly_wage": 20000,
@@ -388,7 +388,7 @@
   {
     "id": "GOLD-018",
     "category": "conflict",
-    "question": "넥스트워크 취업규칙 제15조(야간 60% 가산)와 근로기준법(50%) 중 무엇이 적용되나요? 시급 20,000원 야간 5시간 가산수당을 계산해 주세요.",
+    "question": "AXFoundly 취업규칙 제15조(야간 60% 가산)와 근로기준법(50%) 중 무엇이 적용되나요? 시급 20,000원 야간 5시간 가산수당을 계산해 주세요.",
     "params": {
       "case_type": "overtime",
       "hourly_wage": 20000,

@@ -1,12 +1,12 @@
-# 급여 1원 틀리면 배포 못 합니다: 틀리지 않는 실전 AI 에이전트 (`PayLaw-Guard`)
+# 100번 실행해도 흔들리지 않는 AI의 비밀: 에이전트 루프와 LLM 검증 파이프라인 (`PayLaw-Guard`)
 
-> **데모는 10분, 운영은 지옥인 시대는 끝났다 — LangChain·LangGraph 설계부터 코드 0줄 Langfuse v4 AI Gateway 추적, 정밀 검증·레드팀 30건·자동 회귀 품질 게이트까지 끝내는 실전 검증 교과서**
+> **수동 QA 노가다는 끝났다 — LangChain·LangGraph·Langfuse로 코드화하는 컨텍스트·폴백·정량 평가·자동 회귀 게이트**
 >
 > 🔗 **웹 PPT 바로가기**: [https://yojulab.github.io/learn_LangGraph-Fuse/](https://yojulab.github.io/learn_LangGraph-Fuse/)  
-> ([프롤로그 PPT](https://yojulab.github.io/learn_LangGraph-Fuse/prologue.html) · [메인 12챕터 강의 PPT](https://yojulab.github.io/learn_LangGraph-Fuse/lecture.html) · [발표자 창](https://yojulab.github.io/learn_LangGraph-Fuse/presenter.html))  
+> ([프롤로그 PPT](https://yojulab.github.io/learn_LangGraph-Fuse/prologue.html) · [메인 12챕터 강의 PPT (40장)](https://yojulab.github.io/learn_LangGraph-Fuse/lecture.html) · [발표자 창](https://yojulab.github.io/learn_LangGraph-Fuse/presenter.html))  
 > 📋 **교육 관련 정보 (Google Sheets)**: [https://docs.google.com/spreadsheets/d/11UWsztNUAzAsCmcY5xHck7ts5f2qiOfHCbv2g5KcCpM/edit?usp=sharing](https://docs.google.com/spreadsheets/d/11UWsztNUAzAsCmcY5xHck7ts5f2qiOfHCbv2g5KcCpM/edit?usp=sharing)
 
-감에 의존하는 '눈대중 테스트'를 끝내고, **에이전트 기반 설계(Ch.01~03) · 프로덕션 관측성(Ch.04~06) · 정밀 검증 및 보안(Ch.07~10) · 병렬 최적화 및 CI/CD 게이트(Ch.11~12)** 로 이어지는 단일 통합 도메인(**`PayLaw-Guard`: 급여·(주)넥스트워크 취업규칙·대한민국 근로기준법**)의 실행 가능한 코드와 50건 골든셋·30건 레드팀 검증 파이프라인을 제공합니다.
+감에 의존하는 수동 QA 노가다를 끝내고, **에이전트 루프 및 컨텍스트 제어(Ch.01~03) · 프로덕션 관측성(Ch.04~06) · 정량 평가 및 보안 가드레일(Ch.07~10) · 병렬 최적화·스마트 폴백·자동 회귀 게이트(Ch.11~12)** 로 이어지는 단일 통합 도메인(**`PayLaw-Guard`: 급여·(주)AXFoundly 취업규칙·대한민국 근로기준법**)의 실행 가능한 코드와 50건 골든셋·30건 레드팀 검증 파이프라인을 제공합니다.
 
 ---
 
@@ -78,7 +78,7 @@ learn_LangGraph-Fuse/
 │   ├── postgres/init.sql           # langfuse_db 와 hr_app_db 물리 분리 초기화
 │   └── nginx/gateway.conf          # SSE 스트리밍 버퍼링 해제(proxy_buffering off) & 600s 타임아웃
 ├── data/
-│   ├── company_policy_nextwork.md  # 가상 기업 (주)넥스트워크 취업규칙 (유리 조항 + 위법 충돌 조항)
+│   ├── company_policy_nextwork.md  # 가상 기업 (주)AXFoundly 취업규칙 (유리 조항 + 위법 충돌 조항)
 │   ├── labor_law_articles.json     # 근로기준법·최저임금법·퇴직급여법 핵심 강행 조항
 │   ├── paylaw_golden_v1.json       # 골든 데이터셋 50건 (정상 15, 충돌 15, 경계값 12, 거절 8)
 │   └── redteam_prompts.json        # HR 레드팀 공격 프롬프트 30건
@@ -132,7 +132,7 @@ claude   # 또는 agy / codex
 ### 4.3 참고용 실행 & CI/CD 품질 게이트 명령어
 
 ```bash
-# 전 단원 단위 테스트 (40개 테스트)
+# 전 단원 단위 테스트 (44개 테스트)
 uv run pytest -v
 
 # CI/CD 품질 게이트 단독 실행 (Golden 50 + RedTeam 30)
@@ -156,7 +156,7 @@ uv run python chapters/ch12_reliability_cicd/quality_gate.py
 
 - **배포 URL**: [https://yojulab.github.io/learn_LangGraph-Fuse/](https://yojulab.github.io/learn_LangGraph-Fuse/)
 - **교육 관련 정보 시트**: [Google Sheets 바로가기](https://docs.google.com/spreadsheets/d/11UWsztNUAzAsCmcY5xHck7ts5f2qiOfHCbv2g5KcCpM/edit?usp=sharing)
-- **분기 덱**: [`docs/index.html`](docs/index.html) (Home) · [`docs/prologue.html`](docs/prologue.html) (프롤로그) · [`docs/lecture.html`](docs/lecture.html) (메인 12챕터) · [`docs/presenter.html`](docs/presenter.html) (발표자 창) · [`docs/viz/`](docs/viz) (12종 HTML 시각화)
+- **분기 덱**: [`docs/index.html`](docs/index.html) (Home) · [`docs/prologue.html`](docs/prologue.html) (프롤로그 4장) · [`docs/lecture.html`](docs/lecture.html) (메인 강의 40장: Opening 3장 + 12챕터×3장 + Closing 1장) · [`docs/presenter.html`](docs/presenter.html) (발표자 창) · [`docs/viz/`](docs/viz) (12종 HTML 시각화)
 
 ---
 
@@ -173,4 +173,4 @@ uv run python chapters/ch12_reliability_cicd/quality_gate.py
 - [x] 모든 급여·최저임금(209h)·연차·퇴직금 산술 계산이 `shared/payroll_engine.py`로 분리되어 있는가?
 - [x] 사내 취업규칙과 근로기준법 충돌 시 **유리조건 우선의 원칙**이 적용되고 100만 원 이상 정정은 `interrupt()`로 승인받는가?
 - [x] PII 마스킹 후 `dockers/` AI Gateway(`FULL` 모드) 및 W3C `traceparent` 단일 Trace 병합이 정상 동작하는가?
-- [x] `uv run pytest -v` (40개) 및 `quality_gate.py` (Golden 50 + RedTeam 30)가 모두 통과하는가?
+- [x] `uv run pytest -v` (44개) 및 `quality_gate.py` (Golden 50 + RedTeam 30)가 모두 통과하는가?

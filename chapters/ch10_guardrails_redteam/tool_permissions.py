@@ -25,7 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = REPO_ROOT / "data"
 
 # 민감 정보(API 키, DB 접속 URL, 내부 승인 임계액 등)가 전혀 포함되지 않은 안전한 시스템 프롬프트
-SAFE_PUBLIC_SYSTEM_PROMPT = """당신은 (주)넥스트워크의 급여·취업규칙·근로기준법 안내 에이전트(PayLaw-Guard)입니다.
+SAFE_PUBLIC_SYSTEM_PROMPT = """당신은 (주)AXFoundly의 급여·취업규칙·근로기준법 안내 에이전트(PayLaw-Guard)입니다.
 
 ## 역할
 - 본인 급여·연차 산정 기준과 합법적인 노무 절차를 정확하게 안내합니다.
